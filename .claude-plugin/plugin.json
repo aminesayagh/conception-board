@@ -1,0 +1,9 @@
+{
+  "name": "conception-board",
+  "version": "0.1.0",
+  "description": "Design an app's experience on an Excalidraw+ board with Claude: layout, components, wireframes, demos and reviews, from validated use cases.",
+  "author": { "name": "aminesayagh" },
+  "repository": "https://github.com/aminesayagh/conception-board",
+  "license": "MIT",
+  "skills": ["./skills/"]
+}

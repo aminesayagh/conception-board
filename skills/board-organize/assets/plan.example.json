@@ -1,0 +1,13 @@
+{
+  "scene_url": "https://app.excalidraw.com/s/<workspace>/<board>",
+  "fit": ["Space", "Arrival", "Home", "Intro", "Goal", "Shared widgets"],
+  "columns": [
+    {"title": "1 · Foundations", "subtitle": "The rules every feature reuses.",
+     "items": [["Layout", null], ["Components", null], ["Shared widgets", null]]},
+    {"title": "2 · First delivery", "subtitle": "The features, in the order a person meets them.",
+     "items": [["Space", "2.1"], ["Arrival", "2.2"], ["Home", "2.3"], ["Intro", "2.4"], ["Profile", "2.5"],
+               ["Goal", "2.6"], ["Add", "2.7"], ["Invitation", "2.8"], ["Login", "2.9"]]},
+    {"title": "3 · Draft", "subtitle": "Parked: not in the first delivery.",
+     "items": [["Map", null], ["Circles", null]]}
+  ]
+}

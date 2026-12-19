@@ -1,0 +1,16 @@
+{
+  "name": "conception-board",
+  "owner": {
+    "name": "aminesayagh"
+  },
+  "metadata": {
+    "description": "Claude Code skills for conception boards on Excalidraw+."
+  },
+  "plugins": [
+    {
+      "name": "conception-board",
+      "source": "./",
+      "description": "Design an app's experience on an Excalidraw+ board with Claude: layout, components, wireframes, demos and reviews."
+    }
+  ]
+}
