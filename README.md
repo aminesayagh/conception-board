@@ -17,7 +17,7 @@ Run them roughly in this order: the layout and components once, then one feature
 | Skill | What it does |
 |---|---|
 | `excalidraw-skill` | The toolkit: local canvas, CLI, screenshots, and publishing to Excalidraw+ |
-| `board-tools` | Shared scripts: safe publish, keep hand edits, measure text with the real fonts, layout checks |
+| `board-tools` | Shared scripts: safe publish, keep hand edits, measure text with the real fonts, layout checks, and the demo as one clickable HTML file |
 | `board-layout` | Screen sizes, one grid per size, padding, navigation across business objects |
 | `board-components` | Every component with its variations and the text sizes, kept in sync with the wireframes |
 | `feature-wireframe` | The screens of one feature: boxes, archetypes, widgets and their states |

@@ -19,6 +19,7 @@ Scripts in `${CLAUDE_PLUGIN_ROOT}/skills/board-tools/scripts/`. Run them with `u
 | issue_drafts | after a demo or a review: the gaps not fixed now | `issue_drafts.py OUT.json --demo R.demo.json [--findings F.json] --project NAME` |
 | canvas_links | runs inside canvas.py; alone after the canvas is reinstalled | `canvas_links.py`, then refresh the page |
 | link_check | runs inside demo.py (fails the build); alone on any board | `link_check.py SCENE [--demo-only] [--report R.demo.json]` |
+| to_html | after a demo is built or rebuilt, so people can try it on a phone or a laptop | `to_html.py BOARD.excalidraw REPORT.demo.json OUT.html` → one offline file, one page per screen, links between them |
 | publish | after the user's OK to publish | `publish.py SCENE_ID PREVIEW` (dry run), then `--apply` |
 
 ## canvas: keep what the user drew
