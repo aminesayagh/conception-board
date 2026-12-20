@@ -18,7 +18,7 @@ LOCAL = re.compile(r'^https?://(localhost|127\.0\.0\.1)(:\d+)?/?\?element=')
 
 
 def _target(link):
-    m = re.search(r'[?&]element=([\w-]+)', link or '')
+    m = re.search(r'[?&]element=([\w-]+)', link or '') or re.match(r'^\[\[[^\]#]*#\^([\w-]+)\]\]$', link or '')  # canvas/Excalidraw+, or Obsidian vault
     return m.group(1) if m else None
 
 

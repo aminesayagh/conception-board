@@ -1,11 +1,21 @@
 ---
 name: excalidraw-skill
-description: Excalidraw toolkit for creating, editing, and refining diagrams. On this machine the user's boards live on Excalidraw+ (app.excalidraw.com, collection "Main") and are read and written through its API; the local canvas is only a drawing and screenshot workbench. Use when the user mentions a board, a conception board, Excalidraw or Excalidraw+, or when an agent needs to (1) draw or lay out diagrams, (2) iteratively refine them by describing the scene and screenshotting its own work, (3) export/import .excalidraw files or PNG/SVG images, (4) save/restore canvas snapshots, (5) convert Mermaid to Excalidraw, or (6) perform element-level CRUD, alignment, distribution, grouping, duplication, and locking. Primary interface is the bundled CLI (npx -y mcp-excalidraw-server <command>) which auto-starts the canvas server; MCP tools and a REST API are equivalent alternatives.
+description: Excalidraw toolkit for creating, editing, and refining diagrams. On this machine conception boards are stored in the Obsidian vault (since 2026-12-20) and edited on the local canvas; older boards live on Excalidraw+ (app.excalidraw.com, collection "Main"). Use when the user mentions a board, a conception board, Excalidraw or Excalidraw+, or when an agent needs to (1) draw or lay out diagrams, (2) iteratively refine them by describing the scene and screenshotting its own work, (3) export/import .excalidraw files or PNG/SVG images, (4) save/restore canvas snapshots, (5) convert Mermaid to Excalidraw, or (6) perform element-level CRUD, alignment, distribution, grouping, duplication, and locking. Primary interface is the bundled CLI (npx -y mcp-excalidraw-server <command>) which auto-starts the canvas server; MCP tools and a REST API are equivalent alternatives.
 ---
 
 # Excalidraw Skill
 
-## Where boards live on this machine: Excalidraw+
+## Where boards live on this machine: the Obsidian vault (conception boards)
+
+Since 2026-12-20, conception boards are stored in the Obsidian vault `/home/amine/Desktop/mas`, beside their project (for example `Projects/26-12 1by1/1by1_conception.excalidraw`). The vault file is the only copy; the user reads it in Obsidian. Claude changes it on the local canvas, never by hand in Obsidian at the same time:
+
+1. **Take it:** copy the vault file to the project's work folder, run `board-tools` `vault_links.py COPY --local`, then load it on the canvas (`board-tools` `canvas.py load`, or `import COPY --replace`).
+2. **Change and check** on http://localhost:3000, and let the user look.
+3. **Put it back** after the user's OK: export the canvas and check it holds no edits you haven't seen (`board-tools` `canvas.py edits`). Check the vault file's modified time hasn't changed since step 1 (otherwise the user edited it in Obsidian: stop and ask). Keep a backup of the vault file outside the vault, copy the new board over it, then run `vault_links.py` **on the vault file itself**: links take the name of the file they are run on.
+
+The section below describes Excalidraw+, still used for the older boards.
+
+## Excalidraw+ (older boards)
 
 The user's boards are on **Excalidraw+**, in the collection **Main**. They follow along in the Excalidraw+ app, on desktop or phone. There is no local gallery and no board folder any more (retired 2026-11-28). The local canvas below is your workbench: draw there, check with screenshots, then publish to Excalidraw+. API details, payload rules and quirks: `references/excalidraw-plus.md`.
 
@@ -261,7 +271,7 @@ This is how diagrams live in a repo: commit the `.excalidraw` file, and re-`impo
 
 ### Obsidian vaults: use `.excalidraw.md`
 
-(On this machine, boards are no longer kept in the Obsidian vault: they live on Excalidraw+. This applies only if the user explicitly asks for a vault file.)
+(On this machine, conception boards are stored in the vault as plain `.excalidraw` files, see the top of this file. The user's link opens that name, so don't rename an existing board to `.excalidraw.md` without asking.)
 
 Check the destination before writing: if any ancestor directory contains `.obsidian/`, it is an Obsidian vault. A raw `.excalidraw` file there opens in the Excalidraw plugin only in **compatibility mode** ("Convert to new format" warning), gets no block references or vault-wide search, and default Obsidian Sync skips non-`.md` files. Give the export a `.excalidraw.md` extension and the CLI writes the plugin's native format automatically:
 

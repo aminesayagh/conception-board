@@ -10,7 +10,7 @@ Review the screens of a board against the user's two goals. **Fix nothing** befo
 ## 1. Gather
 
 - Read `${CLAUDE_SKILL_DIR}/../feature-wireframe/references/screen-frame.md`: the goals and the rules.
-- Read the board (GET, see `${CLAUDE_SKILL_DIR}/../excalidraw-skill/references/excalidraw-plus.md`). If a preview is waiting for the user's OK, review the preview: say so.
+- Read the board: the vault file for conception boards (since 2026-12-20, see the top of `excalidraw-skill`), or GET from Excalidraw+ for older boards (`${CLAUDE_SKILL_DIR}/../excalidraw-skill/references/excalidraw-plus.md`). If a preview is waiting for the user's OK, review the preview: say so.
 - Run `python3 ${CLAUDE_SKILL_DIR}/../wireframe-review/scripts/screen-review.py board.excalidraw` and `board-tools` `layout_check.py board.excalidraw` (overflow, overlaps, notes in screens, arrows across cards), then render the board and look at it: the script sees positions and labels, not the flows.
 
 ## 2. Review
@@ -41,4 +41,4 @@ In the chat, numbered, the ones that cost the person the most first. Each findin
 
 Then what the script found that is only a rule to settle (not a fix), and what wasn't checked.
 
-Ask which findings to fix now. Fix the chosen ones with `feature-wireframe` (preview, then publish). Each finding not fixed now becomes an issue in the project tracker (Improvement, Deep focus): draft them with `board-tools` `issue_drafts.py --findings`.
+Ask which findings to fix now. Fix the chosen ones with `feature-wireframe` (preview on the local canvas, then save to the vault after the user's OK). Each finding not fixed now becomes an issue in the project tracker (Improvement, Deep focus): draft them with `board-tools` `issue_drafts.py --findings`.
