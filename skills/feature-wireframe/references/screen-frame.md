@@ -7,7 +7,7 @@ The rules of the frame around every phone screen of a conception board. Shared b
 
 The generic version of each pattern is drawn once, in the Layout part of the board ("Header and footer", "Drawer"), with placeholder text ("Title", "Record"). A screen uses it and is labeled with its name (green).
 
-The conception board standard (`${CLAUDE_PLUGIN_ROOT}/STANDARD.md`) wins over this file where they differ. Two of its rules are known to differ on boards made in December 2026: elbowed arrows were used to route under screens, and the invitation ring is round. Both are reported by `wireframe-review` until the user settles them.
+The conception board standard (`${CLAUDE_SKILL_DIR}/../board-tools/STANDARD.md`) wins over this file where they differ. Two of its rules are known to differ on boards made in December 2026: elbowed arrows were used to route under screens, and the invitation ring is round. Both are reported by `wireframe-review` until the user settles them.
 
 ## Header (64 high)
 
@@ -80,4 +80,4 @@ The same holds everywhere, not only in the footer: **the next action is always t
 
 ## How to check
 
-`python3 ${CLAUDE_PLUGIN_ROOT}/skills/wireframe-review/scripts/screen-review.py board.excalidraw` reports what breaks these rules on every screen. It sees positions and labels only: the review of the flows is done by reading the board (see `wireframe-review`).
+`python3 ${CLAUDE_SKILL_DIR}/../wireframe-review/scripts/screen-review.py board.excalidraw` reports what breaks these rules on every screen. It sees positions and labels only: the review of the flows is done by reading the board (see `wireframe-review`).

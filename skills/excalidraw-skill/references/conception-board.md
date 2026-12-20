@@ -1,6 +1,6 @@
 # Working on a conception board
 
-Shared by `board-components`, `board-layout`, `feature-wireframe`, `feature-data` and `feature-demo`. What a board must contain is in the conception board standard (`${CLAUDE_PLUGIN_ROOT}/STANDARD.md`): read the section your skill names, and section 5. It wins over this file. This file says only how to work.
+Shared by `board-components`, `board-layout`, `feature-wireframe`, `feature-data` and `feature-demo`. What a board must contain is in the conception board standard (`${CLAUDE_SKILL_DIR}/../board-tools/STANDARD.md`): read the section your skill names, and section 5. It wins over this file. This file says only how to work.
 
 ## Identifiers: the first rule
 

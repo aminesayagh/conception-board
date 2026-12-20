@@ -11,7 +11,7 @@ The user's boards are on **Excalidraw+**, in the collection **Main**. They follo
 
 **New board:**
 1. Draw it on the local canvas with the CLI, and check each batch with `screenshot` (the rest of this skill).
-2. `export --out board.excalidraw`, then `python3 ${CLAUDE_PLUGIN_ROOT}/skills/excalidraw-skill/scripts/to-plus.py board.excalidraw body.json` (add `--sharp` for square corners).
+2. `export --out board.excalidraw`, then `python3 ${CLAUDE_SKILL_DIR}/../excalidraw-skill/scripts/to-plus.py board.excalidraw body.json` (add `--sharp` for square corners).
 3. Create the scene in Main (POST), fill it (PUT), and give the user its link.
 
 **Change an existing board:**

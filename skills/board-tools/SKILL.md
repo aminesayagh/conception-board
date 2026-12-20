@@ -5,7 +5,7 @@ description: Shared tools for Excalidraw+ conception boards — publish a local 
 
 # Board tools
 
-Scripts in `${CLAUDE_PLUGIN_ROOT}/skills/board-tools/scripts/`. Run them with `uv run --with fonttools,brotli python` (it has fontTools for the real fonts). Calls to Excalidraw+ need the sandbox off.
+Scripts in `${CLAUDE_SKILL_DIR}/../board-tools/scripts/`. Run them with `uv run --with fonttools,brotli python` (it has fontTools for the real fonts). Calls to Excalidraw+ need the sandbox off.
 
 | Tool | When | Command |
 | -- | -- | -- |

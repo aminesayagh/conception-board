@@ -9,8 +9,8 @@ Draw or update the **Components** part of one board, so developers know what to 
 
 ## 1. Gather
 
-- Read sections 4 and 5 of the conception board standard (`${CLAUDE_PLUGIN_ROOT}/STANDARD.md`). It holds the rules; they win over this file.
-- Follow `${CLAUDE_PLUGIN_ROOT}/skills/excalidraw-skill/references/conception-board.md` for every step on the board.
+- Read sections 4 and 5 of the conception board standard (`${CLAUDE_SKILL_DIR}/../board-tools/STANDARD.md`). It holds the rules; they win over this file.
+- Follow `${CLAUDE_SKILL_DIR}/../excalidraw-skill/references/conception-board.md` for every step on the board.
 - Read the spec file: the grammar tables (actions and objects) and the attributes of the use cases.
 - Two modes: **first list**, when the board has no wireframe yet; **sync**, when it has some.
 
@@ -29,7 +29,7 @@ Read [examples/good.md](examples/good.md) and [examples/refused.md](examples/ref
 
 ## 3. Sync
 
-Run `python3 ${CLAUDE_PLUGIN_ROOT}/skills/excalidraw-skill/scripts/board-report.py` on the board, compare the component labels of the wireframes with those of the Components part, and look at the render: an unlabeled component isn't in the report.
+Run `python3 ${CLAUDE_SKILL_DIR}/../excalidraw-skill/scripts/board-report.py` on the board, compare the component labels of the wireframes with those of the Components part, and look at the render: an unlabeled component isn't in the report.
 
 Report in the chat, then wait for the confirmation before drawing:
 

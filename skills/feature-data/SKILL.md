@@ -11,8 +11,8 @@ Prepare the data of **one** feature, in parallel with its wireframe. It serves t
 
 ## 1. Gather
 
-- Read sections 1 and 8 of the conception board standard (`${CLAUDE_PLUGIN_ROOT}/STANDARD.md`). It holds the data rules, numbered D1 and up; some numbers were removed on purpose. It wins over this file.
-- Follow `${CLAUDE_PLUGIN_ROOT}/skills/excalidraw-skill/references/conception-board.md` for every step on the board.
+- Read sections 1 and 8 of the conception board standard (`${CLAUDE_SKILL_DIR}/../board-tools/STANDARD.md`). It holds the data rules, numbered D1 and up; some numbers were removed on purpose. It wins over this file.
+- Follow `${CLAUDE_SKILL_DIR}/../excalidraw-skill/references/conception-board.md` for every step on the board.
 - Read the spec file: the feature's grammar table (objects) and use cases (attributes, statuses).
 - Read the board: the project's existing tables, which are kept, and the feature's wireframe if it is there.
 

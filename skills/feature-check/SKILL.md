@@ -9,9 +9,9 @@ Compare all the levels of **one** feature. List the differences. **Fix nothing**
 
 ## 1. Gather
 
-- Read sections 3, 4, 5, 8 and 9 of the conception board standard (`${CLAUDE_PLUGIN_ROOT}/STANDARD.md`). It holds the rules; they win over this file.
+- Read sections 3, 4, 5, 8 and 9 of the conception board standard (`${CLAUDE_SKILL_DIR}/../board-tools/STANDARD.md`). It holds the rules; they win over this file.
 - Read the spec file: the feature's use cases and grammar table.
-- Read the board (GET, see `${CLAUDE_PLUGIN_ROOT}/skills/excalidraw-skill/references/excalidraw-plus.md`), run `python3 ${CLAUDE_PLUGIN_ROOT}/skills/excalidraw-skill/scripts/board-report.py` on it, and render it: the report doesn't see what isn't labeled. Never write to the board.
+- Read the board (GET, see `${CLAUDE_SKILL_DIR}/../excalidraw-skill/references/excalidraw-plus.md`), run `python3 ${CLAUDE_SKILL_DIR}/../excalidraw-skill/scripts/board-report.py` on it, and render it: the report doesn't see what isn't labeled. Never write to the board.
 - A level that doesn't exist yet is reported once ("no demo"), not as many differences.
 
 ## 2. Compare

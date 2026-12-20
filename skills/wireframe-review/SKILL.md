@@ -9,9 +9,9 @@ Review the screens of a board against the user's two goals. **Fix nothing** befo
 
 ## 1. Gather
 
-- Read `${CLAUDE_PLUGIN_ROOT}/skills/feature-wireframe/references/screen-frame.md`: the goals and the rules.
-- Read the board (GET, see `${CLAUDE_PLUGIN_ROOT}/skills/excalidraw-skill/references/excalidraw-plus.md`). If a preview is waiting for the user's OK, review the preview: say so.
-- Run `python3 ${CLAUDE_PLUGIN_ROOT}/skills/wireframe-review/scripts/screen-review.py board.excalidraw` and `board-tools` `layout_check.py board.excalidraw` (overflow, overlaps, notes in screens, arrows across cards), then render the board and look at it: the script sees positions and labels, not the flows.
+- Read `${CLAUDE_SKILL_DIR}/../feature-wireframe/references/screen-frame.md`: the goals and the rules.
+- Read the board (GET, see `${CLAUDE_SKILL_DIR}/../excalidraw-skill/references/excalidraw-plus.md`). If a preview is waiting for the user's OK, review the preview: say so.
+- Run `python3 ${CLAUDE_SKILL_DIR}/../wireframe-review/scripts/screen-review.py board.excalidraw` and `board-tools` `layout_check.py board.excalidraw` (overflow, overlaps, notes in screens, arrows across cards), then render the board and look at it: the script sees positions and labels, not the flows.
 
 ## 2. Review
 

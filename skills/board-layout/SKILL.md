@@ -9,8 +9,8 @@ Draw the **Layout** part of one board. It is the only place where the grid is dr
 
 ## 1. Gather
 
-- Read sections 2 and 5 of the conception board standard (`${CLAUDE_PLUGIN_ROOT}/STANDARD.md`). It holds the rules; they win over this file.
-- Follow `${CLAUDE_PLUGIN_ROOT}/skills/excalidraw-skill/references/conception-board.md` for every step on the board.
+- Read sections 2 and 5 of the conception board standard (`${CLAUDE_SKILL_DIR}/../board-tools/STANDARD.md`). It holds the rules; they win over this file.
+- Follow `${CLAUDE_SKILL_DIR}/../excalidraw-skill/references/conception-board.md` for every step on the board.
 - Read the spec file: the user roles and their situation (which device, where), the features and their order, the objects of the grammar tables.
 
 ## 2. Screen sizes first
@@ -26,7 +26,7 @@ Propose in the chat, then wait for the confirmation:
 - **Grid, per size:** width and height, columns, gutter, margin. Numbers, marked `proposed`.
 - **Padding:** the few values used, and where each one is used.
 - **Distribution:** the boxes of a common screen (for example a sidebar, and a body with a header and content), and what each one holds. What moves or disappears on a smaller size.
-- **Header, footer and drawer:** the generic patterns of `${CLAUDE_PLUGIN_ROOT}/skills/feature-wireframe/references/screen-frame.md`, drawn once with placeholder text ("Title", "Record"), each with its name and a one-line note.
+- **Header, footer and drawer:** the generic patterns of `${CLAUDE_SKILL_DIR}/../feature-wireframe/references/screen-frame.md`, drawn once with placeholder text ("Title", "Record"), each with its name and a one-line note.
 - **Navigation:** the objects the user reaches from everywhere, those reached from another object, and the way back. The names are those of the grammar tables. An object reached from nowhere is a question.
 
 ## 4. Draw

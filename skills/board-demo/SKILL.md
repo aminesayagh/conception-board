@@ -9,7 +9,7 @@ A business owner should see the whole navigation without thinking about boxes, c
 
 ## 1. Gather
 
-- Follow `${CLAUDE_PLUGIN_ROOT}/skills/excalidraw-skill/references/conception-board.md` and `excalidraw-plus.md`.
+- Follow `${CLAUDE_SKILL_DIR}/../excalidraw-skill/references/conception-board.md` and `excalidraw-plus.md`.
 - The board should already be organized (`board-organize`): the demo goes under its columns, as **4 · Demo**.
 - Read the delivery's features on the board, in their order, and the spec file for the user roles.
 - List, per feature, every page and every widget state. A demo screen is a page with one state shown: a drawer open over it, a card added to a chat, a menu open.
@@ -33,7 +33,7 @@ Wait for the user's choices.
 2. Link every clickable: buttons, rows, back, ⋮, tabs, +, menu items, text links, the dim behind a drawer (closes it). Rows of the same kind (other Spaces, other goals) open the one drawn example. A control that leaves the app (print, photos, copy) goes in `system`, with what the phone does.
 3. Run:
    ```
-   python3 ${CLAUDE_PLUGIN_ROOT}/skills/board-demo/scripts/demo.py BOARD STORY OUT
+   python3 ${CLAUDE_SKILL_DIR}/../board-demo/scripts/demo.py BOARD STORY OUT
    ```
    It draws the section under the board, tags everything `customData.boardDemo` (a re-run replaces it; `board-organize` leaves it alone), and writes `OUT.demo.json`: the screens' frame ids, the links, the **gaps** (a clickable that leads nowhere drawn) and **no way in** (a screen nothing links to).
 4. The build runs `board-tools` `link_check.py`: one link per clickable, buttons as one element (label bound to its box). It stops on a fault and lists the icons that lead nowhere as design gaps. Render and look (`board-tools` `render.py OUT x.png --row "2.7 · Add"` or `--demo D17,D18`): text inside the screens, drawers over a dimmed page, nothing overlapping. Then load OUT with `board-tools` (`canvas.py load OUT --last LAST`), so the user's canvas edits are kept.
