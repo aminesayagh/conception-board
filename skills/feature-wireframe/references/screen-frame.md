@@ -13,11 +13,14 @@ The conception board standard (`${CLAUDE_SKILL_DIR}/../board-tools/STANDARD.md`)
 
 | Name | When | Left | Centre | Right |
 | -- | -- | -- | -- | -- |
-| `header.list` | a list page (Spaces, Map, Contacts list…) | the bell (notifications) | the page title | the account icon, then ⋮ |
+| `header.list` | every list page, the home pages (Spaces, Goals) included | the bell (notifications) | the page title | the contacts icon (opens Contacts), then ⋮ |
 | `header.single` | a record page | back arrow, then the **record's name** ("Blue Heron", not "Contact") | — | ⋮ |
 | `header.logo` | the screens before signing in | logo | — | — |
 
 - **A record page has a back arrow and the record's name on the left, ⋮ on the right; it is never drawn as a list page** (title in the centre). Set by the user on 2026-12-19, on the Manager's Space page.
+- **Every list page uses `header.list`**, the home pages too: there is no other list header. Set by the user on 2026-12-20.
+- **Exception: Contacts** (opened by the contacts icon) keeps a back arrow (`header.single`), since it has no home tabs to go back with. Set by the user on 2026-12-20.
+- **The contacts icon opens Contacts; your profile and Settings are items of the ⋮ menu** of the home pages, never a card on the page. Set by the user on 2026-12-20.
 - A list page's create action (+) is in the footer, on the right, never in the header.
 - ⋮ shows only when the page has something in its menu.
 - The record's name is in the header, so the content doesn't repeat it as a heading.
