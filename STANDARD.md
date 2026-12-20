@@ -139,18 +139,27 @@ These are paraphrases, based on Rosenberg's published explanation and the book's
 
 Numbers D12, D13, D15 and D16 were removed on purpose.
 
-## 9. Spec file
+## 9. Spec files
 
-Every new project starts with one document, the spec file. It has two parts.
+Every new project starts with its spec: Markdown files in the project's folder of a notes vault (an Obsidian vault, for example, with one folder per project such as `Projects/<YY-MM Name>/`). The conception board comes after them.
 
-| Part | What it contains |
+| File | What it contains |
 | -- | -- |
-| **User roles** | Every user role, with its avatar and its writing style |
-| **Use cases** | The list of use cases, grouped by feature, and the grammar of each feature |
+| `Index.md` | The entry point: one or two lines on what the project is, then links only: each avatar, `Grammar.md`, the board, the repository. Nothing is copied into it. Update it when an avatar, `Grammar.md` or the board is created |
+| `Avatars/<Role>.md` | One file per user role: its avatar, and its writing style in a `## Writing style` section. The file name is the role, and the folder is the list of roles: there is no separate list |
+| `Grammar.md` | Every use case, grouped by feature, and the grammar table of each feature, in one file |
+
+The board (the wireframes, the components, the layout and the data) is drawn after these files, on Excalidraw+, and `Index.md` links it.
+
+### Open questions
+
+* A question about a file goes in a `## Questions` section at the end of that file, numbered Q1, Q2…
+* The user answers under the question, in the file.
+* Claude applies the answer to the file, then removes the question.
 
 ### User roles
 
-* A user role is a user type.
+* A user role is a user type. Each one has its file in `Avatars/`.
 * Each user role has one avatar and one writing style, set by the questionnaire.
 
 #### Writing-style questionnaire
@@ -193,6 +202,8 @@ Example, for a librarian who answers Q1 C, Q2 C then B, Q3 C, Q4 A, Q5 B, Q6 Eng
 
 ### Use cases
 
+The use cases are in `Grammar.md`, each feature followed by its grammar table.
+
 * Group the use cases by feature, not by milestone. A feature has multiple use cases.
 * Features are linked in a workflow of user experience. For example, authentication comes before billing management, and before profile management.
 * A use case has no more than a single interaction: one object and one action.
@@ -208,8 +219,8 @@ Every feature has its grammar table:
 
 A cell can be empty. The goal is fewer objects, fewer actions and fewer empty cells, to reduce the cognitive load, as the *UX Magic* book says.
 
-### From the spec file to Excalidraw
+### From the spec files to the board
 
 * On Excalidraw, two processes run in parallel: the interaction design, as wireframes, and the data conception.
-* They are linked by sprints. A sprint is one feature: its use cases are ready in the spec file, then its wireframes and its data are drawn together.
+* They are linked by sprints. A sprint is one feature: its use cases and grammar are ready in `Grammar.md`, then its wireframes and its data are drawn together.
 * The shared components and the layout come before the first sprint.

@@ -12,7 +12,7 @@ Draw the wireframe of **one** feature. Every screen and every action traces back
 - Read sections 3, 5, 6 and 7 of the conception board standard (`${CLAUDE_SKILL_DIR}/../board-tools/STANDARD.md`). It holds the rules; they win over this file.
 - Follow `${CLAUDE_SKILL_DIR}/../excalidraw-skill/references/conception-board.md` for every step on the board.
 - Follow [references/screen-frame.md](references/screen-frame.md) for the header, footer, menu and drawer of every phone screen. Plan each action as a drawer first; give it a page only when it needs one.
-- Read the spec file: the feature's use cases and grammar table, and the writing style of its user roles.
+- Read the project's spec (standard section 9): the feature's use cases and grammar table in `Grammar.md`, and the `## Writing style` of its user roles in `Avatars/<Role>.md`.
 - Read the board: the layout, the components, and the widgets and archetypes already drawn, which are referenced and never redrawn.
 - Missing (use cases not validated, no grammar table, no layout, no writing style): say what, and ask whether to continue.
 
@@ -64,4 +64,4 @@ In this order, each batch checked on the render:
 
 ## 4. After
 
-Run `python3 ${CLAUDE_SKILL_DIR}/../wireframe-review/scripts/screen-review.py` and `board-tools` `layout_check.py` on the preview, and fix what they report on the new screens before asking for the OK. Measure text with `board-tools` `measure.py`, load the preview with `canvas.py load` (keeps the user's canvas edits), and publish with `publish.py` after the OK. Say which components were added, so the user can run the sync of `board-components`. Open questions become comment threads on the spec file. **If the board has a demo** (`4 · Demo`), rebuild its rows for this feature with `board-demo` in the same task, so the demo stays in sync with the drawing (the user's rule, 2026-12-19). Don't start the data or another feature.
+Run `python3 ${CLAUDE_SKILL_DIR}/../wireframe-review/scripts/screen-review.py` and `board-tools` `layout_check.py` on the preview, and fix what they report on the new screens before asking for the OK. Measure text with `board-tools` `measure.py`, load the preview with `canvas.py load` (keeps the user's canvas edits), and publish with `publish.py` after the OK. Say which components were added, so the user can run the sync of `board-components`. Open questions go in the `## Questions` section at the end of the file concerned (standard section 9). **If the board has a demo** (`4 · Demo`), rebuild its rows for this feature with `board-demo` in the same task, so the demo stays in sync with the drawing (the user's rule, 2026-12-19). Don't start the data or another feature.

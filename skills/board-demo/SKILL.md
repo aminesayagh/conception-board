@@ -11,7 +11,7 @@ A business owner should see the whole navigation without thinking about boxes, c
 
 - Follow `${CLAUDE_SKILL_DIR}/../excalidraw-skill/references/conception-board.md` and `excalidraw-plus.md`.
 - The board should already be organized (`board-organize`): the demo goes under its columns, as **4 · Demo**.
-- Read the delivery's features on the board, in their order, and the spec file for the user roles.
+- Read the delivery's features on the board, in their order, and the project's `Avatars/` folder for the user roles (standard section 9).
 - List, per feature, every page and every widget state. A demo screen is a page with one state shown: a drawer open over it, a card added to a chat, a menu open.
 
 Before rebuilding, export the local canvas and keep the user's hand edits (see `board-organize`, step 1).

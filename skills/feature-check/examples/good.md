@@ -6,7 +6,7 @@ Never reuse it in a real project. Feature: Loans. 6 use cases, 2 screens, 2 tabl
 | -- | -- | -- | -- |
 | 1 | C1 | UC-04 *cancel* a request | No screen has it |
 | 2 | C4 | `request-card`, "Number of extensions" | No field in `loans` or `loan_requests` |
-| 3 | C7 | "Extension" on `request-card`, *request* in the spec file, `loan_requests` in the data | Two names |
+| 3 | C7 | "Extension" on `request-card`, *request* in `Grammar.md`, `loan_requests` in the data | Two names |
 | 4 | C6 | `loan_requests.status` `canceled` | On no screen. Probably linked to 1 |
 | 5 | C8 | `button.danger` on `loan-card` | Not in the components list |
 

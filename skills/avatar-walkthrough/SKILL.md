@@ -10,7 +10,7 @@ Run **one** walkthrough: one validated avatar, one wireframe. It is a simulation
 ## 1. Prepare
 
 - Read section 6, and the review question of section 7, of the conception board standard (`${CLAUDE_SKILL_DIR}/../board-tools/STANDARD.md`).
-- The avatar must be in the spec file without any `proposed` mark, or validated in this conversation. Otherwise stop, and propose the `avatar` skill.
+- The avatar must be in its file of the project's spec, `Avatars/<Role>.md` (standard section 9), without any `proposed` mark, or validated in this conversation. Otherwise stop, and propose the `avatar` skill.
 - The user names the board and the feature. Use its demo if there is one, otherwise its screens.
 - Make the images, in a new folder of the scratchpad that holds nothing else:
   1. Read the board (GET, see `${CLAUDE_SKILL_DIR}/../excalidraw-skill/references/excalidraw-plus.md`).

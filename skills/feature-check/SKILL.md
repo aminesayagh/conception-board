@@ -1,16 +1,16 @@
 ---
 name: feature-check
-description: Compare the use cases, grammar, wireframe, demo, components and data of one feature, and list what is missing or doesn't match. Reports only and fixes nothing. Use when the user asks to check, verify or compare a feature across its spec file and its board, or asks whether a feature is complete or ready. Not for judging the design or the text.
+description: Compare the use cases, grammar, wireframe, demo, components and data of one feature, and list what is missing or doesn't match. Reports only and fixes nothing. Use when the user asks to check, verify or compare a feature across its spec files and its board, or asks whether a feature is complete or ready. Not for judging the design or the text.
 ---
 
 # Feature check
 
-Compare all the levels of **one** feature. List the differences. **Fix nothing**, on the board or in the spec file.
+Compare all the levels of **one** feature. List the differences. **Fix nothing**, on the board or in the spec files.
 
 ## 1. Gather
 
 - Read sections 3, 4, 5, 8 and 9 of the conception board standard (`${CLAUDE_SKILL_DIR}/../board-tools/STANDARD.md`). It holds the rules; they win over this file.
-- Read the spec file: the feature's use cases and grammar table.
+- Read `Grammar.md` of the project's spec: the feature's use cases and grammar table.
 - Read the board (GET, see `${CLAUDE_SKILL_DIR}/../excalidraw-skill/references/excalidraw-plus.md`), run `python3 ${CLAUDE_SKILL_DIR}/../excalidraw-skill/scripts/board-report.py` on it, and render it: the report doesn't see what isn't labeled. Never write to the board.
 - A level that doesn't exist yet is reported once ("no demo"), not as many differences.
 
@@ -24,7 +24,7 @@ Compare all the levels of **one** feature. List the differences. **Fix nothing**
 | C4 | A field on a screen with no data behind it |
 | C5 | An attribute of a use case on no screen, or in no table |
 | C6 | A status value shown on a screen and missing from the data, or the reverse |
-| C7 | A name that differs between the spec file, the screens and the data |
+| C7 | A name that differs between `Grammar.md`, the screens and the data |
 | C8 | A component or a text size missing from the components list, or listed and unused |
 | C9 | A widget or an archetype without a label, or a label used for two different things |
 | C10 | A use case missing from the demo, or an element of the demo missing from the wireframe |

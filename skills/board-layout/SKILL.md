@@ -11,7 +11,7 @@ Draw the **Layout** part of one board. It is the only place where the grid is dr
 
 - Read sections 2 and 5 of the conception board standard (`${CLAUDE_SKILL_DIR}/../board-tools/STANDARD.md`). It holds the rules; they win over this file.
 - Follow `${CLAUDE_SKILL_DIR}/../excalidraw-skill/references/conception-board.md` for every step on the board.
-- Read the spec file: the user roles and their situation (which device, where), the features and their order, the objects of the grammar tables.
+- Read the project's spec (standard section 9): the user roles and their situation (which device, where) in `Avatars/`, and in `Grammar.md` the features, their order and the objects of the grammar tables.
 
 ## 2. Screen sizes first
 

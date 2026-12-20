@@ -7,13 +7,13 @@ description: Prepare, in the chat, a proposal of the data of one feature — con
 
 Prepare the data of **one** feature, in parallel with its wireframe. It serves the screens of the feature.
 
-**The data structure is always the user's work: they write and draw it themselves.** Never write it on the board, in the spec file or in any file, never draw it, and never update it, even when it seems faster. Propose in the chat, and review what the user wrote when they ask.
+**The data structure is always the user's work: they write and draw it themselves.** Never write it on the board, in the spec files or in any file, never draw it, and never update it, even when it seems faster. Propose in the chat, and review what the user wrote when they ask.
 
 ## 1. Gather
 
 - Read sections 1 and 8 of the conception board standard (`${CLAUDE_SKILL_DIR}/../board-tools/STANDARD.md`). It holds the data rules, numbered D1 and up; some numbers were removed on purpose. It wins over this file.
 - Follow `${CLAUDE_SKILL_DIR}/../excalidraw-skill/references/conception-board.md` for every step on the board.
-- Read the spec file: the feature's grammar table (objects) and use cases (attributes, statuses).
+- Read `Grammar.md` of the project's spec (standard section 9): the feature's grammar table (objects) and use cases (attributes, statuses).
 - Read the board: the project's existing tables, which are kept, and the feature's wireframe if it is there.
 
 ## 2. Plan, in the chat
@@ -40,4 +40,4 @@ Check each table against the data rules, and name the rule when a choice isn't o
 
 ## 4. After
 
-Open questions become comment threads on the spec file. Don't write SQL, and don't change the wireframe: a mismatch is reported.
+Open questions go in the `## Questions` section at the end of `Grammar.md` (standard section 9). Don't write SQL, and don't change the wireframe: a mismatch is reported.
