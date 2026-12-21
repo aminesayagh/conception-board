@@ -7,11 +7,12 @@ import demo
 BOARD = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fixtures', 'board.excalidraw')
 
 
-def build(story):
+def build(story, scene=None):
     for d in (demo.ROWS, demo.SCREENS, demo.CAT, demo.SCR, demo.BY_ID):
         d.clear()
     demo.USED.clear(); demo.W.ELS.clear()
-    scene = json.load(open(BOARD))
+    if scene is None:
+        scene = json.load(open(BOARD))
     with tempfile.NamedTemporaryFile('w', suffix='.py', delete=False) as f:
         f.write("row('t')\n" + story)
     try:
@@ -46,6 +47,22 @@ out, _ = build("screen('a', 'User', copy='S22', swap=[('W14.2', 594)])\n")
 fr = frame(out)
 st = [e for e in demo_els(out) if e['x'] == fr['x'] + 16 and e['y'] == fr['y'] + 594 and e['type'] == 'rectangle']
 assert st, 'the state is at x + 16, top + 594'
+
+# A custom left offset clears only the old content under the state, not its neighbors.
+demo.W.ELS.clear()
+demo.W.rect(0, 0, 390, 844)
+demo.W.text(0, -20, 'S01 · Sample', 16, 5)
+demo.W.text(18, 130, 'Left remains')
+demo.W.text(320, 130, 'Right')
+demo.W.text(170, 130, 'Replace this')
+demo.W.rect(500, 0, 160, 80)
+demo.W.text(514, 14, 'New menu')
+demo.W.text(500, 82, 'W01.1 · menu', 16, 5, demo.W.ORANGE)
+out, _ = build("screen('a', 'User', copy='S01', swap=[('W01.1', 100, 80, 140)])\n",
+               {'elements': list(demo.W.ELS)})
+labels = {e['text'] for e in demo_els(out) if e['type'] == 'text'}
+assert {'Left remains', 'Right', 'New menu'} <= labels, labels
+assert 'Replace this' not in labels, labels
 
 # a state too wide for another left is an error naming the screen
 try:
