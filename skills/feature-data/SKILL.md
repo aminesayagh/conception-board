@@ -40,4 +40,4 @@ Check each table against the data rules, and name the rule when a choice isn't o
 
 ## 4. After
 
-Open questions go in the `## Questions` section at the end of `Grammar.md` (standard section 9). Don't write SQL, and don't change the wireframe: a mismatch is reported.
+Open questions are margin comments on the words they concern in `Grammar.md` (standard section 9), added with `board-tools` `doc_comment.py`. Don't write SQL, and don't change the wireframe: a mismatch is reported.

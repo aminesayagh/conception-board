@@ -21,6 +21,7 @@ Scripts in `${CLAUDE_SKILL_DIR}/../board-tools/scripts/`. Run them with `uv run 
 | link_check | runs inside demo.py (fails the build); alone on any board | `link_check.py SCENE [--demo-only] [--report R.demo.json]` |
 | to_html | after a demo is built or rebuilt, so people can try it on a phone or a laptop | `to_html.py BOARD.excalidraw REPORT.demo.json OUT.html` → one offline file, one page per screen, links between them |
 | vault_links | to put a board in the Obsidian vault, or bring a vault copy back to the canvas | `vault_links.py FILE` (links → `[[FILE#^ID]]`), `vault_links.py FILE --local` (back to localhost) |
+| doc_comment | to ask a question about a spec file, or read and close the user's answers (standard section 9) | `doc_comment.py list FILE...`, `add FILE --quote Q --text T`, `reply FILE ID --text T [--resolve]` |
 | publish | after the user's OK to publish | `publish.py SCENE_ID PREVIEW` (dry run), then `--apply` |
 
 ## canvas: keep what the user drew
