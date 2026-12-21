@@ -12,7 +12,7 @@ Draw the demo of **one** feature. It tells the story with full screens; the widg
 - Read section 3 (Demo) and section 5 of the conception board standard (`${CLAUDE_SKILL_DIR}/../board-tools/STANDARD.md`). It holds the rules; they win over this file.
 - Follow `${CLAUDE_SKILL_DIR}/../excalidraw-skill/references/conception-board.md` for every step on the board.
 - Read the project's spec (standard section 9): the use cases in `Grammar.md`, the user roles and their writing styles in `Avatars/`; and the feature's wireframe on the board. The wireframe isn't validated: say so, and ask whether to continue.
-- Read the board's rules file, if there is one (`<board>_rules.md` beside the board, standard section 9): the project's own rules. They win over the standard and this file.
+- Read the board's rules file, if there is one (`<Board> rules.md` beside the board, standard section 9): the project's own rules. They win over the standard and this file.
 
 ## 2. The story, in the chat
 

@@ -13,7 +13,7 @@ Turn a board that grew as one column into lists a newcomer can read: where to st
 - Take the board as it will be published: the live board, or the preview waiting for the user's OK (say which).
 - **Keep the user's hand edits.** The user draws on the local canvas between builds (on 2026-12-18: three black dividers between the columns, "please keep it"). Before any rebuild, export the canvas (`npx -y mcp-excalidraw-server export --out canvas_now.excalidraw`) and pass it with the scene last loaded into it (`--canvas`, `--last`). Text width differences there are only the canvas re-measuring fonts: ignore them. Load the result with `board-tools` (`canvas.py load OUT --last LAST`), which also keeps the edits stored in `user-edits.json`.
 - List the boxes: dashed gray rectangles with a 36 px title. Their names are what the plan refers to.
-- Read the board's rules file, if there is one (`<board>_rules.md` beside the board, standard section 9): the project's own rules. They win over the standard and this file.
+- Read the board's rules file, if there is one (`<Board> rules.md` beside the board, standard section 9): the project's own rules. They win over the standard and this file.
 
 ## 2. Propose, in the chat
 

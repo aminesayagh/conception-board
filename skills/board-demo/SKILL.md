@@ -13,7 +13,7 @@ A business owner should see the whole navigation without thinking about boxes, c
 - The board should already be organized (`board-organize`): the demo goes under its columns, as **4 · Demo**.
 - Read the delivery's features on the board, in their order, and the project's `Avatars/` folder for the user roles (standard section 9).
 - List, per feature, every page and every widget state. A demo screen is a page with one state shown: a drawer open over it, a card added to a chat, a menu open.
-- Read the board's rules file, if there is one (`<board>_rules.md` beside the board, standard section 9): the project's own rules. They win over the standard and this file.
+- Read the board's rules file, if there is one (`<Board> rules.md` beside the board, standard section 9): the project's own rules. They win over the standard and this file.
 
 Before rebuilding, export the local canvas and keep the user's hand edits (see `board-organize`, step 1).
 

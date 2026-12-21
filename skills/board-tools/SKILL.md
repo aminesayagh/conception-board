@@ -34,7 +34,7 @@ The user wants links to stay on the local canvas while previewing (2026-12-18). 
 
 ### In the Obsidian vault
 
-A board copied into the vault (for example `<project>/board.excalidraw`, 2026-12-20) keeps its localhost links, which lead nowhere in Obsidian. Run `vault_links.py FILE` on the copy: each `?element=ID` link (local or Excalidraw+) becomes `[[FILE_NAME#^ID]]`, which the Obsidian Excalidraw plugin follows by zooming to that element. Before loading a vault copy on the local canvas, run it with `--local`. `link_check.py` and `to_html.py` read both forms; `link_check` warns (f) on vault links, which is expected there.
+A board copied into the vault (for example `<project>/Wireframing.excalidraw`, 2026-12-20) keeps its localhost links, which lead nowhere in Obsidian. Run `vault_links.py FILE` on the copy: each `?element=ID` link (local or Excalidraw+) becomes `[[FILE_NAME#^ID]]`, which the Obsidian Excalidraw plugin follows by zooming to that element. Before loading a vault copy on the local canvas, run it with `--local`. `link_check.py` and `to_html.py` read both forms; `link_check` warns (f) on vault links, which is expected there.
 
 ## render
 

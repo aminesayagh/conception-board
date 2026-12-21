@@ -149,11 +149,17 @@ Every new project starts with its spec: Markdown files in the project's folder o
 | `Avatars/<Role>.md` | One file per user role: its avatar, and its writing style in a `## Writing style` section. The file name is the role, and the folder is the list of roles: there is no separate list |
 | `Grammar.md` | Every use case, grouped by feature, and the grammar table of each feature, in one file |
 
-The board (the wireframes, the components, the layout and the data) is drawn after these files, on Excalidraw+, and `Index.md` links it.
+The board (the wireframes, the components, the layout and the data) is drawn after these files, in the same folder, as `Wireframing.excalidraw` by default (older boards are on Excalidraw+), and `Index.md` links it.
+
+### File names
+
+* A file of the vault is named like a title: a capital first letter, spaces between words, the rest lowercase except names. No underscores and no dashes between words.
+* A version goes at the end of the name: `Wireframing v1.excalidraw`.
+* Examples: `Index.md`, `Grammar.md`, `Wireframing.excalidraw`, `Wireframing rules.md`.
 
 ### Rules files
 
-* Any conception file (a board, a spec file…) can have a rules file beside it, in the same folder, named after it: `<file>_rules.md`. For example, `wireframing.excalidraw` goes with `wireframing_rules.md`.
+* Any conception file (a board, a spec file…) can have a rules file beside it, in the same folder, named after it: `<File> rules.md`. For example, `Wireframing.excalidraw` goes with `Wireframing rules.md`.
 * It holds the project's own rules for that file: the ones this standard and the skills don't cover.
 * A skill that writes, draws, builds or reviews a file reads its rules file first, if there is one, and follows it. The project's rules win over this standard and over the skills.
 * When the user decides a rule that fits only one project, it goes in that project's rules file, never in a skill or in this standard.

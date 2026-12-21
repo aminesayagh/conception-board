@@ -13,7 +13,7 @@ Compare all the levels of **one** feature. List the differences. **Fix nothing**
 - Read `Grammar.md` of the project's spec: the feature's use cases and grammar table.
 - Read the board (GET, see `${CLAUDE_SKILL_DIR}/../excalidraw-skill/references/excalidraw-plus.md`), run `python3 ${CLAUDE_SKILL_DIR}/../excalidraw-skill/scripts/board-report.py` on it, and render it: the report doesn't see what isn't labeled. Never write to the board.
 - A level that doesn't exist yet is reported once ("no demo"), not as many differences.
-- Read the board's rules file, if there is one (`<board>_rules.md` beside the board, standard section 9): the project's own rules. They win over the standard and this file.
+- Read the board's rules file, if there is one (`<Board> rules.md` beside the board, standard section 9): the project's own rules. They win over the standard and this file.
 
 ## 2. Compare
 
