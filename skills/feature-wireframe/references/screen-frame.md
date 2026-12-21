@@ -20,6 +20,8 @@ The conception board standard (`${CLAUDE_SKILL_DIR}/../board-tools/STANDARD.md`)
 - **A record page has a back arrow and the record's name on the left, ⋮ on the right; it is never drawn as a list page** (title in the centre). Set by the user on 2026-12-19, on the Manager's Space page.
 - **Every list page uses `header.list`**, the home pages too: there is no other list header. Set by the user on 2026-12-20.
 - **Exception: Contacts** (opened by the contacts icon) keeps a back arrow (`header.single`), since it has no home tabs to go back with. Set by the user on 2026-12-20.
+- **The Manager's pages have no contacts icon:** a Manager manages Spaces, not contacts. Their `header.list` keeps the bell and ⋮ (their profile). Set by the user on 2026-12-21.
+- **A Visitor's Space chat keeps its back arrow** (`header.single`), to the Visitor's home: the list of their Spaces, with `header.list` (bell, title, ⋮ = their profile; no contacts icon) and no footer tabs, since a Visitor has no goals until they become a Member. A Visitor can scan the QR of another Space, find it listed, and connect there. Set by the user on 2026-12-21.
 - **The contacts icon opens Contacts; your profile and Settings are items of the ⋮ menu** of the home pages, never a card on the page. Set by the user on 2026-12-20.
 - A list page's create action (+) is in the footer, on the right, never in the header.
 - ⋮ shows only when the page has something in its menu.

@@ -53,6 +53,8 @@ def bind_buttons(els, measure=None):
     n = 0
     for bid, contents in _inside_map(els).items():
         b = next(e for e in els if e['id'] == bid)
+        if any(x['type'] == 'text' for x in (b.get('boundElements') or [])):
+            continue  # it has its label: a drawer's button over it has its own box (Obsidian drops a 2nd label)
         t = is_button(b, [c for c in contents if not c.get('containerId')])
         if not t or t.get('containerId'):
             continue
@@ -95,6 +97,8 @@ def check(els, system=None, local=True):
                                    % (a['id'], b['id'], ', one inside the other' if nested else '')))
     for bid, contents in _inside_map(els).items():
         b = next(e for e in els if e['id'] == bid)
+        if any(x['type'] == 'text' for x in (b.get('boundElements') or [])):
+            continue  # it has its label: a drawer's button over it has its own box (Obsidian drops a 2nd label)
         t = is_button(b, [c for c in contents if not c.get('containerId')])
         if t and not t.get('containerId'):
             errors.append(('c', b['id'], 'button "%s": its text is not bound to its box' % t['text']))
