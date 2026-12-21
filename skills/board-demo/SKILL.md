@@ -18,7 +18,7 @@ Before rebuilding, export the local canvas and keep the user's hand edits (see `
 
 ## 2. Propose, in the chat
 
-- **The story:** one coherent case from start to end, with the same names, times and places on every screen. Say whose phone each screen is (the role: Manager, Visitor, the invited person, Seeker, Relay, Helper), because the perspective changes.
+- **The story:** one coherent case from start to end, with the same names, times and places on every screen. Say whose phone each screen is (the role: Manager, Guest, the invited person, Seeker, Relay, Helper), because the perspective changes.
 - **The screens per feature**, with their count, and the batches: the features redesigned recently first, older ones after (they will show mismatches the user should see first).
 - **The rules:** screens only, no labels; one small gray number above each screen (`D07 · Manager · first sign-in`) so people can talk about it, set by the user; links on everything clickable; time-based steps get a gray "later →" link in the number line, since no click leads there.
 - Flag a conflict with the conception board standard (its Demo section asks for one demo per feature with labels): the user's request wins; ask before changing the standard.
