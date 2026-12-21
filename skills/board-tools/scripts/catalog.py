@@ -134,7 +134,7 @@ def _rid():
 
 
 def clone(entry, by_id, x, y, repl=None, measure=None, fit_w=None):
-    """Copy a state's card to (x, y). repl swaps story data in the texts ({'Hamza': 'Hicham'});
+    """Copy a state's card to (x, y). repl swaps story data in the texts ({'Ana': 'Ben'});
     measure(text, size, fam) re-measures a changed text."""
     ids = {i: _rid() for i in entry['elements']}
     src = by_id[entry['card']]

@@ -6,8 +6,8 @@ The story is a Python file in the project (it is the project's data, not the ski
 SCENE_URL = 'https://app.excalidraw.com/s/<collection>/<scene>'   # the board, for the links
 
 row('2.1 · Space')                       # one row per feature, titled as on the board
-screen('sp-page', 'Manager',             # key (stable, for links), whose phone (a role name)
-       ('manager', 'Café Atlas'),        # header
+screen('sp-page', 'Owner',             # key (stable, for links), whose phone (a role name)
+       ('icons', 'Example Place'),          # header
        'single.action',                  # footer
        [('label', 'Your clients'), ...], # blocks, top to bottom
        links={'⋮': 'sp-menu', '+': 'sp-add-event'},          # clickable → screen key
@@ -20,15 +20,15 @@ The screens get their number (D01, D02…) from their order in the file: insert 
 ## Copying a wireframe screen (preferred)
 
 ```python
-screen('ct-pending', 'Member', copy='S09',          # the wireframe screen as drawn, minus labels and notes
+screen('ct-pending', 'User', copy='S09',          # the wireframe screen as drawn, minus labels and notes
        hide=['Remove contact'],                       # a part the wireframe shows open (a menu), closed here
        swap=[('W14.2', 594)],                         # a widget state put on it at 594 px from the top
        links={'Show QR code': 'ct-qr'}, later='ct-joined')
-screen('ct-remove', 'Member', copy='S09', drawer=('state', 'W13.1'), links={'dim': 'ct-sara', 'Keep it': 'ct-sara'})
+screen('ct-remove', 'User', copy='S09', drawer=('state', 'W13.1'), links={'dim': 'ct-sara', 'Keep it': 'ct-sara'})
 ```
 
 - `swap=[(state, top[, height to clear[, left]])]`: what lies in that band is removed first. `left` is the state's x offset (16 by default). With another `left`, the state keeps its width and must fit on the screen. With `left` 0, the band spans the full screen width, so a footer bar is removed too. At the default `left`, a card drawn wider than the screen is narrowed: rows that run past the edge move left together, wide fields shrink, texts rewrap.
-- `repl={'Hamza': 'Omar'}` swaps story data in every copied text.
+- `repl={'Ana': 'Ben'}` swaps story data in every copied text.
 - Clickables are found in the copy: buttons by label, underlined links, list rows (`row:<first text>`), icons (`back`, `⋮`, `search`, `+`, `send`, `close`, `fold`, `Spaces`, `Goals`). Anything else visible: `'text:Lina Bennani'`.
 - A screen with a bottom state loses its footer: don't link `search` there.
 
@@ -38,7 +38,7 @@ screen('ct-remove', 'Member', copy='S09', drawer=('state', 'W13.1'), links={'dim
 | -- | -- |
 | `('home', title)` | the title, centred (the tab pages) |
 | `('back', title)` / `('back', title, True)` | back arrow and title; `True` adds ⋮ |
-| `('manager', title)` | bell, title, contact icon, ⋮ |
+| `('icons', title)` | bell, title, contact icon, ⋮ |
 
 ## Footer
 

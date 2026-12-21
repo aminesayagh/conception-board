@@ -4,3 +4,4 @@ __pycache__/
 *.excalidraw
 *.png
 PREVIEW*
+!skills/board-demo/scripts/fixtures/*.excalidraw

@@ -4,7 +4,7 @@ import json, os, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import demo
 
-BOARD = '/home/amine/projects/rythm/onebyone/wireframes/preview-2026-12-21.excalidraw'
+BOARD = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fixtures', 'board.excalidraw')
 
 
 def build(story):
@@ -30,7 +30,7 @@ def demo_els(out):
 
 
 # left=0: the bar sits at the screen's x, not narrowed, and nothing full-width of S22 survives in the band
-out, _ = build("screen('a', 'Member', copy='S22', swap=[('W50.4', 722, 122, 0)])\n")
+out, _ = build("screen('a', 'User', copy='S22', swap=[('W50.4', 722, 122, 0)])\n")
 fr = frame(out)
 x0, y0 = fr['x'], fr['y']
 bar = [e for e in demo_els(out) if e['type'] == 'rectangle' and e['x'] == x0 and e['width'] == demo.SCR_W and e is not fr
@@ -42,14 +42,14 @@ inband = [e for e in demo_els(out) if e is not fr and e is not bar[0] and demo.C
 assert not inband, 'S22 elements left in the widened band: %d' % len(inband)
 
 # default 3-tuple: the state still lands at x + 16
-out, _ = build("screen('a', 'Member', copy='S22', swap=[('W14.2', 594)])\n")
+out, _ = build("screen('a', 'User', copy='S22', swap=[('W14.2', 594)])\n")
 fr = frame(out)
 st = [e for e in demo_els(out) if e['x'] == fr['x'] + 16 and e['y'] == fr['y'] + 594 and e['type'] == 'rectangle']
 assert st, 'the state is at x + 16, top + 594'
 
 # a state too wide for another left is an error naming the screen
 try:
-    build("screen('a', 'Member', copy='S22', swap=[('W50.4', 722, 122, 100)])\n")
+    build("screen('a', 'User', copy='S22', swap=[('W50.4', 722, 122, 100)])\n")
     raise AssertionError('no error for an overflowing left')
 except SystemExit as e:
     assert 'screen a' in str(e) and 'W50.4' in str(e), e

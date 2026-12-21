@@ -34,7 +34,7 @@ The user wants links to stay on the local canvas while previewing (2026-12-18). 
 
 ### In the Obsidian vault
 
-A board copied into the vault (for example `Projects/26-12 1by1/1by1_conception.excalidraw`, 2026-12-20) keeps its localhost links, which lead nowhere in Obsidian. Run `vault_links.py FILE` on the copy: each `?element=ID` link (local or Excalidraw+) becomes `[[FILE_NAME#^ID]]`, which the Obsidian Excalidraw plugin follows by zooming to that element. Before loading a vault copy on the local canvas, run it with `--local`. `link_check.py` and `to_html.py` read both forms; `link_check` warns (f) on vault links, which is expected there.
+A board copied into the vault (for example `<project>/board.excalidraw`, 2026-12-20) keeps its localhost links, which lead nowhere in Obsidian. Run `vault_links.py FILE` on the copy: each `?element=ID` link (local or Excalidraw+) becomes `[[FILE_NAME#^ID]]`, which the Obsidian Excalidraw plugin follows by zooming to that element. Before loading a vault copy on the local canvas, run it with `--local`. `link_check.py` and `to_html.py` read both forms; `link_check` warns (f) on vault links, which is expected there.
 
 ## render
 
@@ -59,7 +59,7 @@ It reports overflow, overlapping texts, partly overlapping cards or boxes, board
 
 ## catalog
 
-A state is an orange label `W53.1 · name.state` just outside its card. In a demo story, `('state', 'W53.1', {'Hamza': 'Hicham'})` copies that card onto the screen (narrowed to the screen, texts rewrapped), with its buttons clickable by label. The demo then always shows what the wireframe says. `--used` lists the states no demo screen shows.
+A state is an orange label `W53.1 · name.state` just outside its card. In a demo story, `('state', 'W53.1', {'Ana': 'Ben'})` copies that card onto the screen (narrowed to the screen, texts rewrapped), with its buttons clickable by label. The demo then always shows what the wireframe says. `--used` lists the states no demo screen shows.
 
 ## issue_drafts
 
