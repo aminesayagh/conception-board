@@ -7,17 +7,20 @@ The rules of the frame around every phone screen of a conception board. Shared b
 
 The generic version of each pattern is drawn once, in the Layout part of the board ("Header and footer", "Drawer"), with placeholder text ("Title", "Record"). A screen uses it and is labeled with its name (green).
 
-The conception board standard (`${CLAUDE_PLUGIN_ROOT}/STANDARD.md`) wins over this file where they differ. Two of its rules are known to differ on boards made in December 2026: elbowed arrows were used to route under screens, and the invitation ring is round. Both are reported by `wireframe-review` until the user settles them.
+The conception board standard (`${CLAUDE_SKILL_DIR}/../board-tools/STANDARD.md`) wins over this file where they differ. Two of its rules are known to differ on boards made in December 2026: elbowed arrows were used to route under screens, and the invitation ring is round. Both are reported by `wireframe-review` until the user settles them.
 
 ## Header (64 high)
 
 | Name | When | Left | Centre | Right |
 | -- | -- | -- | -- | -- |
-| `header.list` | a list page (Spaces, Map, Contacts list…) | the bell (notifications) | the page title | the account icon, then ⋮ |
+| `header.list` | every list page, the home pages (Spaces, Goals) included | the bell (notifications) | the page title | the contacts icon (opens Contacts), then ⋮ |
 | `header.single` | a record page | back arrow, then the **record's name** ("Blue Heron", not "Contact") | — | ⋮ |
 | `header.logo` | the screens before signing in | logo | — | — |
 
 - **A record page has a back arrow and the record's name on the left, ⋮ on the right; it is never drawn as a list page** (title in the centre). Set by the user on 2026-12-19, on the Manager's Space page.
+- **Every list page uses `header.list`**, the home pages too: there is no other list header. Set by the user on 2026-12-20.
+- **Exception: Contacts** (opened by the contacts icon) keeps a back arrow (`header.single`), since it has no home tabs to go back with. Set by the user on 2026-12-20.
+- **The contacts icon opens Contacts; your profile and Settings are items of the ⋮ menu** of the home pages, never a card on the page. Set by the user on 2026-12-20.
 - A list page's create action (+) is in the footer, on the right, never in the header.
 - ⋮ shows only when the page has something in its menu.
 - The record's name is in the header, so the content doesn't repeat it as a heading.
@@ -80,4 +83,4 @@ The same holds everywhere, not only in the footer: **the next action is always t
 
 ## How to check
 
-`python3 ${CLAUDE_PLUGIN_ROOT}/skills/wireframe-review/scripts/screen-review.py board.excalidraw` reports what breaks these rules on every screen. It sees positions and labels only: the review of the flows is done by reading the board (see `wireframe-review`).
+`python3 ${CLAUDE_SKILL_DIR}/../wireframe-review/scripts/screen-review.py board.excalidraw` reports what breaks these rules on every screen. It sees positions and labels only: the review of the flows is done by reading the board (see `wireframe-review`).

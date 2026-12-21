@@ -9,7 +9,7 @@ Turn a board that grew as one column into lists a newcomer can read: where to st
 
 ## 1. Gather
 
-- Follow `${CLAUDE_PLUGIN_ROOT}/skills/excalidraw-skill/references/conception-board.md` and `excalidraw-plus.md` (reading, PATCH, the API key).
+- Follow `${CLAUDE_SKILL_DIR}/../excalidraw-skill/references/conception-board.md` and `excalidraw-plus.md` (reading, PATCH, the API key).
 - Take the board as it will be published: the live board, or the preview waiting for the user's OK (say which).
 - **Keep the user's hand edits.** The user draws on the local canvas between builds (on 2026-12-18: three black dividers between the columns, "please keep it"). Before any rebuild, export the canvas (`npx -y mcp-excalidraw-server export --out canvas_now.excalidraw`) and pass it with the scene last loaded into it (`--canvas`, `--last`). Text width differences there are only the canvas re-measuring fonts: ignore them. Load the result with `board-tools` (`canvas.py load OUT --last LAST`), which also keeps the edits stored in `user-edits.json`.
 - List the boxes: dashed gray rectangles with a 36 px title. Their names are what the plan refers to.
@@ -31,7 +31,7 @@ Wait for the user's choice.
 1. Write `plan.json` from `assets/plan.example.json`: `scene_url` (the board's Excalidraw+ URL), `columns` (title, subtitle, items as `[box name, number or null]`), `fit`. The box names are the titles without a past run's number.
 2. Run:
    ```
-   python3 ${CLAUDE_PLUGIN_ROOT}/skills/board-organize/scripts/organize.py SCENE plan.json OUT [--canvas canvas_now.excalidraw --last LAST_LOADED]
+   python3 ${CLAUDE_SKILL_DIR}/../board-organize/scripts/organize.py SCENE plan.json OUT [--canvas canvas_now.excalidraw --last LAST_LOADED]
    ```
    It stops if the plan and the board name different boxes: fix the plan, never drop a box silently. `OUT.moved.json` lists the changed elements (for the PATCH), the box ids, and the user's elements it kept.
 3. Render OUT and look at it: titles, Start here, nothing overlapping. Then `npx -y mcp-excalidraw-server import OUT --replace`. Keep OUT as LAST for the next run.

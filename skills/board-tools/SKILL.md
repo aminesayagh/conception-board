@@ -5,7 +5,7 @@ description: Shared tools for Excalidraw+ conception boards — publish a local 
 
 # Board tools
 
-Scripts in `${CLAUDE_PLUGIN_ROOT}/skills/board-tools/scripts/`. Run them with `uv run --with fonttools,brotli python` (it has fontTools for the real fonts). Calls to Excalidraw+ need the sandbox off.
+Scripts in `${CLAUDE_SKILL_DIR}/../board-tools/scripts/`. Run them with `uv run --with fonttools,brotli python` (it has fontTools for the real fonts). Calls to Excalidraw+ need the sandbox off.
 
 | Tool | When | Command |
 | -- | -- | -- |
@@ -20,6 +20,7 @@ Scripts in `${CLAUDE_PLUGIN_ROOT}/skills/board-tools/scripts/`. Run them with `u
 | canvas_links | runs inside canvas.py; alone after the canvas is reinstalled | `canvas_links.py`, then refresh the page |
 | link_check | runs inside demo.py (fails the build); alone on any board | `link_check.py SCENE [--demo-only] [--report R.demo.json]` |
 | to_html | after a demo is built or rebuilt, so people can try it on a phone or a laptop | `to_html.py BOARD.excalidraw REPORT.demo.json OUT.html` → one offline file, one page per screen, links between them |
+| vault_links | to put a board in the Obsidian vault, or bring a vault copy back to the canvas | `vault_links.py FILE` (links → `[[FILE#^ID]]`), `vault_links.py FILE --local` (back to localhost) |
 | publish | after the user's OK to publish | `publish.py SCENE_ID PREVIEW` (dry run), then `--apply` |
 
 ## canvas: keep what the user drew
@@ -29,6 +30,10 @@ The user draws on the local canvas between builds (dividers, moved notes). `load
 ## Links: local first, rewritten on publish
 
 The user wants links to stay on the local canvas while previewing (2026-12-18). Every `?element=` link a tool draws points at `http://localhost:3000/?element=ID`. The local canvas doesn't handle such links by itself (a click reloads the page), so `canvas_links.py` patches its code, in the npx copies and in `~/.local/share/excalidraw-mcp` (the running server). A click in view mode (Alt+R) then zooms to the element. On a narrow window (under about 730 px), Excalidraw only follows a link from its small link icon. `publish.py` rewrites the local links to the board's address, then to the new ids the server gives.
+
+### In the Obsidian vault
+
+A board copied into the vault (for example `Projects/26-12 1by1/1by1_conception.excalidraw`, 2026-12-20) keeps its localhost links, which lead nowhere in Obsidian. Run `vault_links.py FILE` on the copy: each `?element=ID` link (local or Excalidraw+) becomes `[[FILE_NAME#^ID]]`, which the Obsidian Excalidraw plugin follows by zooming to that element. Before loading a vault copy on the local canvas, run it with `--local`. `link_check.py` and `to_html.py` read both forms; `link_check` warns (f) on vault links, which is expected there.
 
 ## render
 

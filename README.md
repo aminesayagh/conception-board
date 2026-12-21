@@ -28,8 +28,9 @@ Run them roughly in this order: the layout and components once, then one feature
 | `avatar-walkthrough` | Tells the experience of a wireframe through the eyes of one user role |
 | `board-organize` | Rearranges a whole board into a clean order |
 
-Some skills read a **spec file** (user roles, use cases, grammar per feature, see `STANDARD.md`
-section 9). Keep it wherever your project keeps its documents, and tell Claude where it is.
+Some skills read the project's **spec files** (see `STANDARD.md` section 9): an `Index.md`, one
+`Avatars/<Role>.md` per user role, and a `Grammar.md` with the use cases and grammar of each
+feature. Keep them in your notes vault (Obsidian, for example), and tell Claude where the project's folder is.
 
 ## Install
 
@@ -42,6 +43,8 @@ You need [Claude Code](https://claude.com/claude-code), Node.js (for `npx`), Pyt
 /plugin marketplace add aminesayagh/conception-board
 /plugin install conception-board@conception-board
 ```
+
+Or, for standalone use, clone the repository and run `./install.sh`: it links each skill into `~/.claude/skills`.
 
 **2. Your Excalidraw+ settings.** Each one is a file in `~/.config/excalidraw/` or an environment variable:
 

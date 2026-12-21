@@ -9,12 +9,12 @@ Run **one** walkthrough: one validated avatar, one wireframe. It is a simulation
 
 ## 1. Prepare
 
-- Read section 6, and the review question of section 7, of the conception board standard (`${CLAUDE_PLUGIN_ROOT}/STANDARD.md`).
-- The avatar must be in the spec file without any `proposed` mark, or validated in this conversation. Otherwise stop, and propose the `avatar` skill.
+- Read section 6, and the review question of section 7, of the conception board standard (`${CLAUDE_SKILL_DIR}/../board-tools/STANDARD.md`).
+- The avatar must be in its file of the project's spec, `Avatars/<Role>.md` (standard section 9), without any `proposed` mark, or validated in this conversation. Otherwise stop, and propose the `avatar` skill.
 - The user names the board and the feature. Use its demo if there is one, otherwise its screens.
 - Make the images, in a new folder of the scratchpad that holds nothing else:
-  1. Read the board (GET, see `${CLAUDE_PLUGIN_ROOT}/skills/excalidraw-skill/references/excalidraw-plus.md`).
-  2. `python3 ${CLAUDE_PLUGIN_ROOT}/skills/excalidraw-skill/scripts/board-report.py board.excalidraw --strip-labels clean.excalidraw`: a real user never sees the labels.
+  1. Read the board (GET, see `${CLAUDE_SKILL_DIR}/../excalidraw-skill/references/excalidraw-plus.md`).
+  2. `python3 ${CLAUDE_SKILL_DIR}/../excalidraw-skill/scripts/board-report.py board.excalidraw --strip-labels clean.excalidraw`: a real user never sees the labels.
   3. Render one image per screen: `npx -y mcp-excalidraw-server render clean.excalidraw --out screen-1.png --scale 2`, with `--frame <id>` or `--ids <ids>`. Leave out the explanations around the screens.
   4. Look at each image: no label, no explanation, no use case number left. File names are only `screen-1.png`, `screen-2.png`…
 - Keep `clean.excalidraw` and the board out of that folder.

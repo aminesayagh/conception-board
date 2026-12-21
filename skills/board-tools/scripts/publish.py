@@ -89,6 +89,9 @@ def main(a):
     for e in P['elements']:  # the API refuses customData: null
         if e.get('customData') is None:
             e.pop('customData', None)
+        if e['type'] in ('line', 'arrow'):  # the API refuses a line or arrow without them (null is fine)
+            e.setdefault('startBinding', None)
+            e.setdefault('endBinding', None)
     new, changed, same, conflicts = [], [], 0, []
     for e in P['elements']:
         l = L.get(e['id'])
@@ -125,7 +128,13 @@ def main(a):
             sys.exit('a new frame was not kept under its id: nothing else sent; publish again')
         new = [e for e in new if e['type'] != 'frame']
     if new or changed:
-        call(scene_id, 'PATCH', {'elements': new + changed, 'files': files})
+        try:
+            call(scene_id, 'PATCH', {'elements': new + changed, 'files': files})
+        except SystemExit:
+            if frames:  # the frame is live, alone: say so, so the next build reuses it instead of adding another
+                print('the new frame(s) %s are live but empty: rebuild on the live board, reusing them'
+                      % ', '.join(f.get('name') or f['id'] for f in frames), file=sys.stderr)
+            raise
     new = frames + new
 
     after = call(scene_id)

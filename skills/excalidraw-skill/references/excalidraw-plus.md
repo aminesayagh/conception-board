@@ -46,7 +46,7 @@ Board links for the user: `https://app.excalidraw.com/s/$W/<id>`.
 - A shape whose `boundElements` lists an arrow that doesn't bind to it.
 - An image element whose `fileId` has no entry in `files`, or a body with no `files` object at all.
 
-`${CLAUDE_PLUGIN_ROOT}/skills/excalidraw-skill/scripts/to-plus.py in.excalidraw out.json [--sharp]` fixes all of these in one pass.
+`${CLAUDE_SKILL_DIR}/../excalidraw-skill/scripts/to-plus.py in.excalidraw out.json [--sharp]` fixes all of these in one pass.
 
 ## Quirks
 

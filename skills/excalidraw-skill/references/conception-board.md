@@ -1,6 +1,6 @@
 # Working on a conception board
 
-Shared by `board-components`, `board-layout`, `feature-wireframe`, `feature-data` and `feature-demo`. What a board must contain is in the conception board standard (`${CLAUDE_PLUGIN_ROOT}/STANDARD.md`): read the section your skill names, and section 5. It wins over this file. This file says only how to work.
+Shared by `board-components`, `board-layout`, `feature-wireframe`, `feature-data` and `feature-demo`. What a board must contain is in the conception board standard (`${CLAUDE_SKILL_DIR}/../board-tools/STANDARD.md`): read the section your skill names, and section 5. It wins over this file. This file says only how to work.
 
 ## Identifiers: the first rule
 
@@ -22,7 +22,7 @@ Everything drawn that someone may point at carries a short identifier at the sta
 
 ## Order
 
-1. **Find the board.** The user names it, or the spec file links it. No board: ask before creating one, and create it empty.
+1. **Find the board.** The user names it, or the project's `Index.md` links it (standard section 9). No board: ask before creating one, create it empty, and add its link to `Index.md`.
 2. **Read it** (GET, see `excalidraw-plus.md`), render it, and run `scripts/board-report.py` on it. The user draws too: what is there is kept.
 3. **Write the plan in the chat:** the list of what will be drawn, each item with the use case or the rule it comes from. Draw nothing yet.
 4. **Wait for the user's confirmation.** Draw only what is confirmed. Another idea stays in the chat.

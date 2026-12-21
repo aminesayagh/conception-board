@@ -9,6 +9,7 @@ link to a screen becomes a link to that page. Stdlib only; the fonts are embedde
 works offline and can be sent as is.
 """
 import base64, glob, html, json, os, sys
+from link_check import _target
 
 FONTS = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'fonts')
 FAMILY = {5: 'Excalifont', 8: 'ComicShanns'}
@@ -89,7 +90,7 @@ def build(board, report):
         body = []
         for e in inside:  # board order is z-order
             link = e.get('link') or ''
-            target = by_frame.get(link.split('element=')[-1]) if 'element=' in link else None
+            target = by_frame.get(_target(link))
             body.append(element(e, x0, y0, files, stacks, target))
         cap = next((e['text'] for e in inside if e['type'] == 'text' and e['text'].startswith(key)), key)
         index.append('<li><a href="#%s">%s</a></li>' % (key, html.escape(cap)))
