@@ -4,7 +4,7 @@ import json, os, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import demo
 
-BOARD = '/home/amine/projects/rythm/onebyone/wireframes/preview-2026-12-21.excalidraw'
+BOARD = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fixtures', 'board.excalidraw')
 
 
 def build(story):

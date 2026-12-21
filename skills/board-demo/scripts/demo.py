@@ -30,7 +30,7 @@ def row(title):
 
 def screen(key, who, header=None, footer=None, blocks=(), drawer=None, menu=None, links=None, system=None, copy=None, repl=None, swap=(), hide=(),
            later=None, cond=None):
-    """header: ('home', title) | ('back', title[, menu]) | ('manager', title)
+    """header: ('home', title) | ('back', title[, menu]) | ('icons', title)
     footer: 'tabs.spaces' | 'tabs.goals' | 'chat' | 'single' | 'single.action' | ('bar', rows) | None
     blocks: ('text', s[, size, color]) ('label', s) ('fold', s) ('chat', rows) ('card', rows) ('white', rows[, name])
             ('row', name, sub) ('status', s) ('gap', n)
@@ -124,7 +124,7 @@ def _page(s, reg, x, y):
     h = s['header']
     if h[0] == 'home':
         text(x + 195 - tw(h[1], 16, 8) / 2, y + 22, h[1], 16, 8)
-    elif h[0] == 'manager':
+    elif h[0] == 'icons':
         _reg(reg, 'bell', icon(x + 16, y + 20, 'bell'))
         text(x + 195 - tw(h[1], 16, 8) / 2, y + 22, h[1], 16, 8)
         _reg(reg, 'contact', icon(x + 310, y + 20, 'contact-round'))

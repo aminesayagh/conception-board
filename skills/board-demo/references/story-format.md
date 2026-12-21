@@ -7,7 +7,7 @@ SCENE_URL = 'https://app.excalidraw.com/s/<collection>/<scene>'   # the board, f
 
 row('2.1 · Space')                       # one row per feature, titled as on the board
 screen('sp-page', 'Manager',             # key (stable, for links), whose phone (a role name)
-       ('manager', 'Café Atlas'),        # header
+       ('icons', 'Café Atlas'),          # header
        'single.action',                  # footer
        [('label', 'Your clients'), ...], # blocks, top to bottom
        links={'⋮': 'sp-menu', '+': 'sp-add-event'},          # clickable → screen key
@@ -38,7 +38,7 @@ screen('ct-remove', 'Member', copy='S09', drawer=('state', 'W13.1'), links={'dim
 | -- | -- |
 | `('home', title)` | the title, centred (the tab pages) |
 | `('back', title)` / `('back', title, True)` | back arrow and title; `True` adds ⋮ |
-| `('manager', title)` | bell, title, contact icon, ⋮ |
+| `('icons', title)` | bell, title, contact icon, ⋮ |
 
 ## Footer
 
