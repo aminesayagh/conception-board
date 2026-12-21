@@ -19,7 +19,7 @@ The conception board standard (`${CLAUDE_SKILL_DIR}/../board-tools/STANDARD.md`)
 
 - **A record page has a back arrow and the record's name on the left, ⋮ on the right; it is never drawn as a list page** (title in the centre). Set by the user on 2026-12-19.
 - **Every list page uses `header.list`**, the home pages too: there is no other list header. Set by the user on 2026-12-20.
-- **A project's spec can set its own screen rules** (for example a `Screen rules` section in its spec file): read them before drawing and follow them; they win over the defaults here.
+- **A project can set its own screen rules** in the board's rules file (`<Board> rules.md` beside the board, standard section 9): read it before drawing and follow it; it wins over the defaults here.
 - A list page's create action (+) is in the footer, on the right, never in the header.
 - ⋮ shows only when the page has something in its menu.
 - The record's name is in the header, so the content doesn't repeat it as a heading.

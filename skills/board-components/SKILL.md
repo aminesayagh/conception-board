@@ -13,6 +13,7 @@ Draw or update the **Components** part of one board, so developers know what to 
 - Follow `${CLAUDE_SKILL_DIR}/../excalidraw-skill/references/conception-board.md` for every step on the board.
 - Read `Grammar.md` of the project's spec (standard section 9): the grammar tables (actions and objects) and the attributes of the use cases.
 - Two modes: **first list**, when the board has no wireframe yet; **sync**, when it has some.
+- Read the board's rules file, if there is one (`<Board> rules.md` beside the board, standard section 9): the project's own rules. They win over the standard and this file.
 
 ## Icons
 

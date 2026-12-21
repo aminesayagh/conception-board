@@ -12,6 +12,7 @@ Review the screens of a board against the user's two goals. **Fix nothing** befo
 - Read `${CLAUDE_SKILL_DIR}/../feature-wireframe/references/screen-frame.md`: the goals and the rules.
 - Read the board: the vault file for conception boards (since 2026-12-20, see the top of `excalidraw-skill`), or GET from Excalidraw+ for older boards (`${CLAUDE_SKILL_DIR}/../excalidraw-skill/references/excalidraw-plus.md`). If a preview is waiting for the user's OK, review the preview: say so.
 - Run `python3 ${CLAUDE_SKILL_DIR}/../wireframe-review/scripts/screen-review.py board.excalidraw` and `board-tools` `layout_check.py board.excalidraw` (overflow, overlaps, notes in screens, arrows across cards), then render the board and look at it: the script sees positions and labels, not the flows.
+- Read the board's rules file, if there is one (`<Board> rules.md` beside the board, standard section 9): the project's own rules. They win over the standard and this file.
 
 ## 2. Review
 

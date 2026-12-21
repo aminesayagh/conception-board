@@ -15,6 +15,7 @@ Prepare the data of **one** feature, in parallel with its wireframe. It serves t
 - Follow `${CLAUDE_SKILL_DIR}/../excalidraw-skill/references/conception-board.md` for every step on the board.
 - Read `Grammar.md` of the project's spec (standard section 9): the feature's grammar table (objects) and use cases (attributes, statuses).
 - Read the board: the project's existing tables, which are kept, and the feature's wireframe if it is there.
+- Read the board's rules file, if there is one (`<Board> rules.md` beside the board, standard section 9): the project's own rules. They win over the standard and this file.
 
 ## 2. Plan, in the chat
 
