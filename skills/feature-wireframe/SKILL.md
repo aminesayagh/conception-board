@@ -15,6 +15,7 @@ Draw the wireframe of **one** feature. Every screen and every action traces back
 - Read the project's spec (standard section 9): the feature's use cases and grammar table in `Grammar.md`, and the `## Writing style` of its user roles in `Avatars/<Role>.md`.
 - Read the board: the layout, the components, and the widgets and archetypes already drawn, which are referenced and never redrawn.
 - Missing (use cases not validated, no grammar table, no layout, no writing style): say what, and ask whether to continue.
+- Read the board's rules file, if there is one (`<board>_rules.md` beside the board, standard section 9): the project's own rules. They win over the standard and this file.
 
 ## 2. Plan, in the chat
 

@@ -151,6 +151,13 @@ Every new project starts with its spec: Markdown files in the project's folder o
 
 The board (the wireframes, the components, the layout and the data) is drawn after these files, on Excalidraw+, and `Index.md` links it.
 
+### Rules files
+
+* Any conception file (a board, a spec file…) can have a rules file beside it, in the same folder, named after it: `<file>_rules.md`. For example, `wireframing.excalidraw` goes with `wireframing_rules.md`.
+* It holds the project's own rules for that file: the ones this standard and the skills don't cover.
+* A skill that writes, draws, builds or reviews a file reads its rules file first, if there is one, and follows it. The project's rules win over this standard and over the skills.
+* When the user decides a rule that fits only one project, it goes in that project's rules file, never in a skill or in this standard.
+
 ### Open questions
 
 * A question about a file is a margin comment of the Obsidian plugin Document Comments, never a section of the file.
