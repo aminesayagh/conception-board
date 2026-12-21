@@ -45,11 +45,13 @@ def _unesc(t):
 
 
 def add(s, quote, text, author='Claude'):
-    assert s.count(quote) == 1, 'quote must occur once: %r (%d)' % (quote, s.count(quote))
+    # Comment blocks repeat their quote in the header: search the document text only, outside them.
+    text_only = re.sub(r'<!--co:.*?-->', lambda m: '\0' * len(m.group()), s, flags=re.S)
+    assert text_only.count(quote) == 1, 'quote must occur once: %r (%d)' % (quote, text_only.count(quote))
     used = set(re.findall(r'<!--c:([a-z0-9]+)-->', s))
     cid = next(c for c in (''.join(random.choice(ALPHA) for _ in range(5)) for _ in range(1000)) if c not in used)
     at = _now()
-    i = s.index(quote)
+    i = text_only.index(quote)
     s = s[:i] + '<!--c:%s-->' % cid + quote + '<!--/c:%s-->' % cid + s[i + len(quote):]
     end = _end_of_block(s, s.index('<!--/c:%s-->' % cid))
     q = re.sub(r'\s+', ' ', quote).replace('"', "'").replace('-->', ZWS).strip()
@@ -100,6 +102,9 @@ def _selfcheck():
     t1, t2 = threads(out)
     assert t2['status'] == 'resolved' and len(t2['messages']) == 3 and not answered(t2)
     assert t1['status'] == 'open' and len(t1['messages']) == 1 and out.count('<!--c:') == 2
+    once = add('Pick one.\n\nNext.\n', 'one', 'Q1 - which?')
+    twice = add(once, 'one', 'Q2 - why?')  # 'one' is also in Q1's quote header: a second question on it still works
+    assert [t['quote'] for t in threads(twice)] == ['one', 'one'] and twice.index('Next.') > twice.rindex('<!--co:')
     print('ok')
 
 
