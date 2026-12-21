@@ -93,7 +93,7 @@ def states(els):
             continue
         c = _card_for(t, rects)
         if not c:
-            missed.append(t['text'].split(' ')[0])
+            missed.append(m.group(1))
             continue
         cb = box(c)
         inner = [e for e in els if e is not c and inside(box(e), cb)]
@@ -104,8 +104,10 @@ def states(els):
         cat[m.group(1)] = {'name': m.group(2), 'widget': title, 'card': c['id'], 'box': [round(v) for v in cb],
                            'texts': [e['text'] for e in texts], 'clickables': click,
                            'elements': [c['id']] + [e['id'] for e in sorted(inner, key=lambda e: e.get('index') or '')]}
-    if missed:
-        print('no card found for:', ', '.join(missed), file=sys.stderr)
+    # A legend may repeat a state label without its card.
+    unresolved = [sid for sid in dict.fromkeys(missed) if sid not in cat]
+    if unresolved:
+        print('no card found for:', ', '.join(unresolved), file=sys.stderr)
     return cat
 
 
