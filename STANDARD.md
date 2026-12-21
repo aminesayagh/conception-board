@@ -153,9 +153,12 @@ The board (the wireframes, the components, the layout and the data) is drawn aft
 
 ### Open questions
 
-* A question about a file goes in a `## Questions` section at the end of that file, numbered Q1, Q2…
-* The user answers under the question, in the file.
-* Claude applies the answer to the file, then removes the question.
+* A question about a file is a margin comment of the Obsidian plugin Document Comments, never a section of the file.
+* Each comment is anchored on the exact words it is about, and numbered Q1, Q2…
+* The user answers in the comment's thread.
+* Claude reads the answers from the threads, applies each one to the file, replies in the thread with what changed, and marks the thread resolved.
+* A question with no answer stays open.
+* The helper is `board-tools/scripts/doc_comment.py`: `list` shows the open threads, `add` asks a question, `reply --resolve` closes one.
 
 ### User roles
 
