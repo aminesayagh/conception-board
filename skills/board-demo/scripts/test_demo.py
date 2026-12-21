@@ -1,0 +1,62 @@
+"""Tests for demo.py: swap placement and the typed-screen count. Builds in memory, writes no file.
+run: uv run --offline --no-project --with fonttools,brotli python -B test_demo.py"""
+import json, os, sys, tempfile
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import demo
+
+BOARD = '/home/amine/projects/rythm/onebyone/wireframes/preview-2026-12-21.excalidraw'
+
+
+def build(story):
+    for d in (demo.ROWS, demo.SCREENS, demo.CAT, demo.SCR, demo.BY_ID):
+        d.clear()
+    demo.USED.clear(); demo.W.ELS.clear()
+    scene = json.load(open(BOARD))
+    with tempfile.NamedTemporaryFile('w', suffix='.py', delete=False) as f:
+        f.write("row('t')\n" + story)
+    try:
+        return demo.build(scene, f.name)
+    finally:
+        os.unlink(f.name)
+
+
+def frame(out):  # the screen's frame, drawn first among the demo's elements
+    return next(e for e in out['elements'] if (e.get('customData') or {}).get('boardDemo') and e['type'] == 'rectangle'
+                and e['width'] == demo.SCR_W and e['height'] == demo.SCR_H)
+
+
+def demo_els(out):
+    return [e for e in out['elements'] if (e.get('customData') or {}).get('boardDemo')]
+
+
+# left=0: the bar sits at the screen's x, not narrowed, and nothing full-width of S22 survives in the band
+out, _ = build("screen('a', 'Member', copy='S22', swap=[('W50.4', 722, 122, 0)])\n")
+fr = frame(out)
+x0, y0 = fr['x'], fr['y']
+bar = [e for e in demo_els(out) if e['type'] == 'rectangle' and e['x'] == x0 and e['width'] == demo.SCR_W and e is not fr
+       and e['y'] >= y0 + 700]
+assert len(bar) == 1, 'bar at x offset 0, 390 wide: %r' % [(e['x'] - x0, e['width']) for e in bar]
+band = (x0 - 1, y0 + 722 - 2, x0 + demo.SCR_W + 1, y0 + 722 + 122 + 2)
+inband = [e for e in demo_els(out) if e is not fr and e is not bar[0] and demo.CATALOG.inside(demo.CATALOG.box(e), band)
+          and e['y'] < bar[0]['y']]
+assert not inband, 'S22 elements left in the widened band: %d' % len(inband)
+
+# default 3-tuple: the state still lands at x + 16
+out, _ = build("screen('a', 'Member', copy='S22', swap=[('W14.2', 594)])\n")
+fr = frame(out)
+st = [e for e in demo_els(out) if e['x'] == fr['x'] + 16 and e['y'] == fr['y'] + 594 and e['type'] == 'rectangle']
+assert st, 'the state is at x + 16, top + 594'
+
+# a state too wide for another left is an error naming the screen
+try:
+    build("screen('a', 'Member', copy='S22', swap=[('W50.4', 722, 122, 100)])\n")
+    raise AssertionError('no error for an overflowing left')
+except SystemExit as e:
+    assert 'screen a' in str(e) and 'W50.4' in str(e), e
+
+# _typed: a typed page with a state drawer is typed; a copy is not; a typed menu on a copy is typed
+assert demo._typed(dict(copy=None, header=('home', 'x'), footer=None, blocks=[], drawer=('state', 'W13.1'), menu=None))
+assert not demo._typed(dict(copy='S22', header=None, footer=None, blocks=[], drawer=('state', 'W13.1'), menu=None))
+assert demo._typed(dict(copy=None, header=('home', 'x'), footer=None, blocks=[('state', 'W53.1')], drawer=None, menu=['a']))
+assert demo._typed(dict(copy='S22', header=None, footer=None, blocks=[], drawer=None, menu=['a']))
+print('ok')

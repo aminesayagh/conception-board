@@ -36,7 +36,8 @@ def screen(key, who, header=None, footer=None, blocks=(), drawer=None, menu=None
             ('row', name, sub) ('status', s) ('gap', n)
     copy: 'S04' copies that wireframe screen (no labels, no notes) instead of header, blocks and footer;
           repl swaps story data in its texts; swap=[('W02.1', top)] puts a widget state on it at top px,
-          in place of what was there (a 3rd value: the height to clear); hide=['Remove contact'] removes a
+          in place of what was there (a 3rd value: the height to clear, a 4th: its left offset, 16 by default;
+          at 0 or when it fits, the state keeps its width instead of being narrowed to 358); hide=['Remove contact'] removes a
           clickable the wireframe shows open. drawer may be ('state', 'W03.1').
     links: {clickable: screen key}; system: {clickable: what the phone does instead}; later: key reached by time"""
     s = dict(key=key, who=who, header=header, footer=footer, blocks=list(blocks), drawer=drawer, menu=menu,
@@ -91,13 +92,23 @@ def draw(s, x, y, num):
             W.ELS[:] = [e for e in W.ELS if id(e) not in gone]
         for sw in s['swap']:
             sid, top = sw[0], sw[1]
+            left = sw[3] if len(sw) > 3 else 16  # 4th value: where the state sits; 0 also clears the screen's full width
             st = CAT[sid]; h = max(st['box'][3] - st['box'][1], sw[2] if len(sw) > 2 else 0)
-            band = (x + 1, y + top - 2, x + SCR_W - 1, y + top + h + 2)
+            sw_w = st['box'][2] - st['box'][0]
+            if left == 16:
+                fit = 358  # today's behaviour: a wider card is narrowed
+            elif left + sw_w <= SCR_W:
+                fit = None
+            else:
+                sys.exit('screen %s: swap %s is %d px wide, it does not fit at left=%d on a %d px screen'
+                         % (s['key'], sid, sw_w, left, SCR_W))
+            pad = 1 if left else -1  # left 0: the band reaches past the screen edges, to take full-width rectangles
+            band = (x + pad, y + top - 2, x + SCR_W - pad, y + top + h + 2)
             gone = {id(e) for e in new[1:] if CATALOG.inside(CATALOG.box(e), band)}
             W.ELS[:] = [e for e in W.ELS if id(e) not in gone]
             for k in [k for k, v in reg.items() if any(id(e) in gone for e in v)]:
                 del reg[k]
-            sn, sc = CATALOG.clone(st, BY_ID, x + 16, y + top, s['repl'], tw, 358)
+            sn, sc = CATALOG.clone(st, BY_ID, x + left, y + top, s['repl'], tw, fit)
             W.ELS.extend(sn); USED.add(sid)
             for lab, els in sc.items():
                 _reg(reg, lab, els)
@@ -329,8 +340,10 @@ def build(scene, story_path):
 
 
 def _typed(s):
-    copied = s.get('copy') or (isinstance(s.get('drawer'), tuple) and s['drawer'][:1] == ('state',))
-    return not copied and not any(isinstance(b, tuple) and b[:1] == ('state',) for b in s.get('blocks', []))
+    """True when any visible part is typed by hand: a typed page (no copy=), a typed menu, a non-state drawer."""
+    state = lambda p: isinstance(p, tuple) and p[:1] == ('state',)
+    page = not s.get('copy') and bool(s.get('header') or s.get('footer') or not all(state(b) for b in s.get('blocks', [])))
+    return page or bool(s.get('menu')) or bool(s.get('drawer') and not state(s['drawer']))
 
 
 if __name__ == '__main__':
