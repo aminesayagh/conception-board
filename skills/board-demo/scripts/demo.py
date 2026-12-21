@@ -102,8 +102,12 @@ def draw(s, x, y, num):
             else:
                 sys.exit('screen %s: swap %s is %d px wide, it does not fit at left=%d on a %d px screen'
                          % (s['key'], sid, sw_w, left, SCR_W))
-            pad = 1 if left else -1  # left 0: the band reaches past the screen edges, to take full-width rectangles
-            band = (x + pad, y + top - 2, x + SCR_W - pad, y + top + h + 2)
+            if left in (0, 16):
+                pad = 1 if left else -1  # left 0 reaches past the edges to take full-width rectangles
+                x1, x2 = x + pad, x + SCR_W - pad
+            else:
+                x1, x2 = x + left, x + left + sw_w
+            band = (x1, y + top - 2, x2, y + top + h + 2)
             gone = {id(e) for e in new[1:] if CATALOG.inside(CATALOG.box(e), band)}
             W.ELS[:] = [e for e in W.ELS if id(e) not in gone]
             for k in [k for k, v in reg.items() if any(id(e) in gone for e in v)]:

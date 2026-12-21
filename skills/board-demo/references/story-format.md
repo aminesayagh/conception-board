@@ -27,7 +27,7 @@ screen('ct-pending', 'User', copy='S09',          # the wireframe screen as draw
 screen('ct-remove', 'User', copy='S09', drawer=('state', 'W13.1'), links={'dim': 'ct-sara', 'Keep it': 'ct-sara'})
 ```
 
-- `swap=[(state, top[, height to clear[, left]])]`: what lies in that band is removed first. `left` is the state's x offset (16 by default). With another `left`, the state keeps its width and must fit on the screen. With `left` 0, the band spans the full screen width, so a footer bar is removed too. At the default `left`, a card drawn wider than the screen is narrowed: rows that run past the edge move left together, wide fields shrink, texts rewrap.
+- `swap=[(state, top[, height to clear[, left]])]`: what lies in that band is removed first. `left` is the state's x offset (16 by default). At a custom `left` other than 0 or 16, the state keeps its width and must fit on the screen; only elements inside its horizontal bounds are cleared. With `left` 0, the band spans the full screen width, so a footer bar is removed too. At the default `left`, a card drawn wider than the screen is narrowed: rows that run past the edge move left together, wide fields shrink, texts rewrap.
 - `repl={'Ana': 'Ben'}` swaps story data in every copied text.
 - Clickables are found in the copy: buttons by label, underlined links, list rows (`row:<first text>`), icons (`back`, `⋮`, `search`, `+`, `send`, `close`, `fold`, `Spaces`, `Goals`). Anything else visible: `'text:Lina Bennani'`.
 - A screen with a bottom state loses its footer: don't link `search` there.
