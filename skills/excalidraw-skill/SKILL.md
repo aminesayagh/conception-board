@@ -7,7 +7,7 @@ description: Excalidraw toolkit for creating, editing, and refining diagrams. On
 
 ## Where boards live on this machine: the Obsidian vault (conception boards)
 
-Since 2026-12-20, conception boards are stored in the Obsidian vault `/home/amine/Desktop/mas`, beside their project (for example `Projects/26-12 1by1/1by1_conception.excalidraw`). The vault file is the only copy; the user reads it in Obsidian. Claude changes it on the local canvas, never by hand in Obsidian at the same time:
+Since 2026-12-20, conception boards are stored in the Obsidian vault `/home/amine/Desktop/mas`, beside their project (for example `<project>/board.excalidraw`). The vault file is the only copy; the user reads it in Obsidian. Claude changes it on the local canvas, never by hand in Obsidian at the same time:
 
 1. **Take it:** copy the vault file to the project's work folder, run `board-tools` `vault_links.py COPY --local`, then load it on the canvas (`board-tools` `canvas.py load`, or `import COPY --replace`).
 2. **Change and check** on http://localhost:3000, and let the user look.

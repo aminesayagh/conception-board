@@ -17,12 +17,9 @@ The conception board standard (`${CLAUDE_SKILL_DIR}/../board-tools/STANDARD.md`)
 | `header.single` | a record page | back arrow, then the **record's name** ("Blue Heron", not "Contact") | — | ⋮ |
 | `header.logo` | the screens before signing in | logo | — | — |
 
-- **A record page has a back arrow and the record's name on the left, ⋮ on the right; it is never drawn as a list page** (title in the centre). Set by the user on 2026-12-19, on the Manager's Space page.
+- **A record page has a back arrow and the record's name on the left, ⋮ on the right; it is never drawn as a list page** (title in the centre). Set by the user on 2026-12-19.
 - **Every list page uses `header.list`**, the home pages too: there is no other list header. Set by the user on 2026-12-20.
-- **Exception: Contacts** (opened by the contacts icon) keeps a back arrow (`header.single`), since it has no home tabs to go back with. Set by the user on 2026-12-20.
-- **The Manager's pages have no contacts icon:** a Manager manages Spaces, not contacts. Their `header.list` keeps the bell and ⋮ (their profile). Set by the user on 2026-12-21.
-- **A Visitor's Space chat keeps its back arrow** (`header.single`), to the Visitor's home: the list of their Spaces, with `header.list` (bell, title, ⋮ = their profile; no contacts icon) and no footer tabs, since a Visitor has no goals until they become a Member. A Visitor can scan the QR of another Space, find it listed, and connect there. Set by the user on 2026-12-21.
-- **The contacts icon opens Contacts; your profile and Settings are items of the ⋮ menu** of the home pages, never a card on the page. Set by the user on 2026-12-20.
+- **A project's spec can set its own screen rules** (for example a `Screen rules` section in its spec file): read them before drawing and follow them; they win over the defaults here.
 - A list page's create action (+) is in the footer, on the right, never in the header.
 - ⋮ shows only when the page has something in its menu.
 - The record's name is in the header, so the content doesn't repeat it as a heading.
@@ -30,8 +27,6 @@ The conception board standard (`${CLAUDE_SKILL_DIR}/../board-tools/STANDARD.md`)
 ## Footer (72 high on a screen, 64 in the Layout samples)
 
 **Search is always on the left. An action is always on the right.**
-
-**Manager screens have no search:** their footer keeps only the action, on the right (+ to create a Space, + to add an event). Set by the user on 2026-12-19.
 
 The same holds everywhere, not only in the footer: **the next action is always the right-most button** (action bars before signing in, drawers, cards), with the secondary choice just to its left. Set by the user on 2026-12-16.
 
@@ -71,11 +66,11 @@ The same holds everywhere, not only in the footer: **the next action is always t
 
 - An action that needs no page of its own opens in a **drawer** from the bottom. The current page stays visible above it, so the person never leaves the record they are on.
 - A drawer is only as tall as its content: grab handle, title, the fields, one button.
-- **Its title is a verb and an object:** "Invite someone", "Add someone to Atlas alumni", "Create a circle", "Accept Hamza's invitation". Set by the user on 2026-12-16.
+- **Its title is a verb and an object:** "Invite someone", "Add someone to Example group", "Create a circle", "Accept Ana's invitation". Set by the user on 2026-12-16.
 - **Editing opens a drawer** (contact details, recommendation, profile): the person stays on the record.
 - **A confirmation before an exit is a drawer** (remove, delete, leave, decline). Its final button is black, the same for every exit, with "Keep it" as the text button on its left. Set by the user on 2026-12-16.
 - A flow of several steps stays in the same drawer, with "Step 1 of 3" under the title.
-- **Create and edit share one form:** empty to create, filled to edit ("Create a circle" / "Edit Atlas alumni", "Save changes"). Set by the user on 2026-12-16.
+- **Create and edit share one form:** empty to create, filled to edit ("Create a circle" / "Edit Example group", "Save changes"). Set by the user on 2026-12-16.
 - **A drawer can be information only** (the invitation ring: who was invited, time left), with no button: the grab handle closes it. Set by the user on 2026-12-16.
 - Only a real new object with many fields (Add a contact) gets its own page. A drawer that needs one sends the person there.
 
