@@ -17,7 +17,7 @@ Scripts in `${CLAUDE_SKILL_DIR}/../board-tools/scripts/`. Run them with `uv run 
 | measure | any script placing or wrapping text | `from measure import width, wrap` |
 | catalog | to reuse widget states (demo), or list the states a demo misses | `catalog.py SCENE OUT.json [--used REPORT.demo.json]` |
 | issue_drafts | after a demo or a review: the gaps not fixed now | `issue_drafts.py OUT.json --demo R.demo.json [--findings F.json] --project NAME` |
-| canvas_links | runs inside canvas.py; alone after the canvas is reinstalled | `canvas_links.py`, then refresh the page |
+| canvas_links | runs inside canvas.py; alone after the canvas is reinstalled | `canvas_links.py`, then refresh the page (element links jump, `?go=W09` opens on a box) |
 | link_check | runs inside demo.py (fails the build); alone on any board | `link_check.py SCENE [--demo-only] [--report R.demo.json]` |
 | to_html | after a demo is built or rebuilt, so people can try it on a phone or a laptop | `to_html.py BOARD.excalidraw REPORT.demo.json OUT.html` → one offline file, one page per screen, links between them |
 | vault_links | to put a board in the Obsidian vault, or bring a vault copy back to the canvas | `vault_links.py FILE` (links → `[[FILE#^ID]]`), `vault_links.py FILE --local` (back to localhost) |
@@ -31,6 +31,13 @@ The user draws on the local canvas between builds (dividers, moved notes). `load
 ## Links: local first, rewritten on publish
 
 The user wants links to stay on the local canvas while previewing (2026-12-18). Every `?element=` link a tool draws points at `http://localhost:3000/?element=ID`. The local canvas doesn't handle such links by itself (a click reloads the page), so `canvas_links.py` patches its code, in the npx copies and in `~/.local/share/excalidraw-mcp` (the running server). A click in view mode (Alt+R) then zooms to the element. On a narrow window (under about 730 px), Excalidraw only follows a link from its small link icon. `publish.py` rewrites the local links to the board's address, then to the new ids the server gives.
+
+### Boxes named in the chat
+
+The user wants every box Claude names in the chat to open the board on it (2026-12-22): boards are big. So a box, a state or a page named in the chat is always a Markdown link, never bare text:
+
+- **On the local canvas:** `[W09](http://localhost:3000/?go=W09)`, with the port of the running canvas (3000 by default). `?go=` finds the label `W09 · …` and zooms to its box, so it still works after a rebuild gives new element ids. `canvas_links.py` adds it to the canvas page. Every open tab of the same canvas moves.
+- **On Excalidraw+:** the board's own `?element=ID` link, since `?go=` can't run there.
 
 ### In the Obsidian vault
 

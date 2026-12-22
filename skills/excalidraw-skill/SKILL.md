@@ -10,7 +10,7 @@ description: Excalidraw toolkit for creating, editing, and refining diagrams. On
 Since 2026-12-20, conception boards are stored in the Obsidian vault `/home/amine/Desktop/mas`, beside their project (for example `<project>/Wireframing.excalidraw`). The vault file is the only copy; the user reads it in Obsidian. Claude changes it on the local canvas, never by hand in Obsidian at the same time:
 
 1. **Take it:** copy the vault file to the project's work folder, run `board-tools` `vault_links.py COPY --local`, then load it on the canvas (`board-tools` `canvas.py load`, or `import COPY --replace`).
-2. **Change and check** on http://localhost:3000, and let the user look.
+2. **Change and check** on http://localhost:3000, and let the user look. Every box, state or page you name in the chat is a link that opens the canvas on it: `[W09](http://localhost:3000/?go=W09)` (see `board-tools`, Boxes named in the chat).
 3. **Put it back** after the user's OK: export the canvas and check it holds no edits you haven't seen (`board-tools` `canvas.py edits`). Check the vault file's modified time hasn't changed since step 1 (otherwise the user edited it in Obsidian: stop and ask). Keep a backup of the vault file outside the vault, copy the new board over it, then run `vault_links.py` **on the vault file itself**: links take the name of the file they are run on.
 
 The section below describes Excalidraw+, still used for the older boards.
