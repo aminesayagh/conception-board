@@ -223,6 +223,7 @@ The use cases are in `Grammar.md`, each feature followed by its grammar table.
 * Group the use cases by feature, not by milestone. A feature has multiple use cases.
 * Features are linked in a workflow of user experience. For example, authentication comes before billing management, and before profile management.
 * A use case has no more than a single interaction: one object and one action.
+* The use cases define the screens, never the reverse. The same role, action and object is one use case, however many screens lead to it, and its phrase names no place on the screen (panel, tab, menu, button). A gesture that only arranges the screen (fold, scroll, hover) is not a use case.
 * In every use case phrase, highlight the **object**, the **action** and the **attribute**. Attributes are only highlighted here: they are presented on Excalidraw.
 
 ### Grammar
