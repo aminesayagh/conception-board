@@ -29,7 +29,7 @@ def row(title):
 
 
 def screen(key, who, header=None, footer=None, blocks=(), drawer=None, menu=None, links=None, system=None, copy=None, repl=None, swap=(), hide=(),
-           later=None, cond=None):
+           later=None, cond=None, scroll=0):
     """header: ('home', title) | ('back', title[, menu]) | ('icons', title)
     footer: 'tabs.spaces' | 'tabs.goals' | 'chat' | 'single' | 'single.action' | ('bar', rows) | None
     blocks: ('text', s[, size, color]) ('label', s) ('fold', s) ('chat', rows) ('card', rows) ('white', rows[, name])
@@ -38,11 +38,15 @@ def screen(key, who, header=None, footer=None, blocks=(), drawer=None, menu=None
           repl swaps story data in its texts; swap=[('W02.1', top)] puts a widget state on it at top px,
           in place of what was there (a 3rd value: the height to clear, a 4th: its left offset, 16 by default;
           at 0 or when it fits, the state keeps its width instead of being narrowed to 358); hide=['Remove contact'] removes a
-          clickable the wireframe shows open. drawer may be ('state', 'W03.1').
+          clickable the wireframe shows open. drawer may be ('state', 'W03.1'). scroll=120 scrolls the copy: what lies
+          between its header and footer moves up 120 px; a box cut by that band is cropped to it, anything else it cuts or
+          that leaves it is dropped (before swap).
     links: {clickable: screen key}; system: {clickable: what the phone does instead}; later: key reached by time"""
+    if scroll and not copy:
+        sys.exit('screen %s: scroll works on a copy (copy=...)' % key)
     s = dict(key=key, who=who, header=header, footer=footer, blocks=list(blocks), drawer=drawer, menu=menu,
              links=dict(links or {}), system=dict(system or {}), later=later, cond=cond, copy=copy,
-             repl=repl, swap=list(swap), hide=list(hide))
+             repl=repl, swap=list(swap), hide=list(hide), scroll=scroll)
     ROWS[-1]['screens'].append(s); SCREENS.append(s)
     return s
 
@@ -90,6 +94,8 @@ def draw(s, x, y, num):
         for lab in s['hide']:  # a part the wireframe screen shows open (a menu): closed in the demo
             gone = {id(e) for e in reg.pop(lab)}
             W.ELS[:] = [e for e in W.ELS if id(e) not in gone]
+        if s['scroll']:
+            _scroll(s['scroll'], reg, new, x, y)
         for sw in s['swap']:
             sid, top = sw[0], sw[1]
             left = sw[3] if len(sw) > 3 else 16  # 4th value: where the state sits; 0 also clears the screen's full width
@@ -120,6 +126,31 @@ def draw(s, x, y, num):
         frame = _page(s, reg, x, y)
     LC.bind_buttons(W.ELS[mark0:], tw)  # the page's buttons, before a drawer may lie over them
     return _overlays(s, reg, x, y, frame)
+
+
+def _scroll(n, reg, new, x, y):
+    """Scroll a copied screen by n px: the content between its header and footer (full-width bars at its top and
+    bottom) moves up. Excalidraw has no clip: a box cut by that band is cropped to it, anything else that leaves the
+    band or is cut by it is dropped."""
+    bars = [e for e in new[1:] if e['type'] == 'rectangle' and round(e['width']) == SCR_W]
+    top = max([e['y'] + e['height'] for e in bars if abs(e['y'] - y) < 1], default=y)
+    bottom = min([e['y'] for e in bars if abs(e['y'] + e['height'] - y - SCR_H) < 1], default=y + SCR_H)
+    live = {id(e) for e in W.ELS}
+    moved = [e for e in new[1:] if id(e) in live and (lambda b: b[3] > top + 0.5 and b[1] < bottom - 0.5
+             and not (b[1] <= top and b[3] >= bottom))(CATALOG.box(e))]  # a box spanning the band is a background
+    gone = set()
+    for e in moved:
+        e['y'] -= n
+        y1, y2 = max(e['y'], top), min(e['y'] + e['height'], bottom)
+        if y1 <= e['y'] and y2 >= e['y'] + e['height']:
+            continue  # inside the band
+        if e['type'] == 'rectangle' and not e.get('boundElements') and y2 - y1 >= 1:
+            e['y'], e['height'] = y1, y2 - y1  # cut by the band: the part still in view
+        else:
+            gone.add(id(e))
+    W.ELS[:] = [e for e in W.ELS if id(e) not in gone]
+    for k in [k for k, v in reg.items() if any(id(e) in gone for e in v)]:
+        del reg[k]
 
 
 def _page(s, reg, x, y):

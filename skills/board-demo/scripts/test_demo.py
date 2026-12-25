@@ -85,6 +85,26 @@ build(STORY, out)
 again = sorted(demo.SCREENS[0]['reg'])
 assert 'Send a reminder' in first and again == first, 'clickables %r, after a re-measured save %r' % (first, again)
 
+# scroll (#40): content between the header (top 64) and the footer (bottom 72) moves up; a box cut by that band is
+# cropped to it, anything else it cuts is dropped; the header and the footer stay as drawn
+def rel(out):
+    fr = frame(out)
+    return fr, sorted((e['type'], round(e['x'] - fr['x']), round(e['y'] - fr['y']), round(e['width']), round(e['height']),
+                       e.get('text', '').split('\n')[0])
+                      for e in demo_els(out) if e is not fr and e['y'] >= fr['y'])
+fr0, flat = rel(build("screen('a', 'User', copy='S22')\n")[0])
+fr1, scrolled = rel(build("screen('a', 'User', copy='S22', scroll=40)\n")[0])
+bars = lambda els: [e for e in els if e[2] + e[4] <= 64 or e[2] >= 844 - 72]
+assert bars(scrolled) == bars(flat) and bars(flat), 'header and footer unchanged'
+content = [e for e in scrolled if e not in bars(scrolled)]
+assert content and all(64 <= e[2] and e[2] + e[4] <= 844 - 72 for e in content), content
+assert ('text', 84, 2217 - 1988 - 40, 244, 52, 'Hello! I am Ana.') in content, content  # 40 px higher
+assert ('rectangle', 16, 64, 358, 506) == content[0][:5], 'the 510 px background, cut by 4 px, is cropped: %r' % (content[0],)
+assert ('text', 44, 2114 - 1988 - 40, 270, 70, 'Welcome to Example! Ana') in content
+_, more = rel(build("screen('a', 'User', copy='S22', scroll=70)\n")[0])
+assert not [e for e in more if e[5].startswith('Welcome')], 'a text cut by the band is dropped'
+assert ('rectangle', 32, 64, 286, 73) in [e[:5] for e in more], 'its bubble is cropped'
+
 # _typed: a typed page with a state drawer is typed; a copy is not; a typed menu on a copy is typed
 assert demo._typed(dict(copy=None, header=('home', 'x'), footer=None, blocks=[], drawer=('state', 'W13.1'), menu=None))
 assert not demo._typed(dict(copy='S22', header=None, footer=None, blocks=[], drawer=('state', 'W13.1'), menu=None))
