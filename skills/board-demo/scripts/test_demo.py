@@ -105,6 +105,18 @@ _, more = rel(build("screen('a', 'User', copy='S22', scroll=70)\n")[0])
 assert not [e for e in more if e[5].startswith('Welcome')], 'a text cut by the band is dropped'
 assert ('rectangle', 32, 64, 286, 73) in [e[:5] for e in more], 'its bubble is cropped'
 
+# tabs come from the story (#41): two invented tabs, the named one in black, each clickable by its label,
+# on the typed footer and in the catalog that copied screens use
+out, rep = build("TABS = [('Projects', 'folder'), ('Tasks', 'list-checks')]\n"
+                 "screen('a', 'User', ('home', 'Tasks'), ('tabs', 'Tasks'), links={'Projects': 'b', 'Tasks': 'a', '+': 'b'})\n"
+                 "screen('b', 'User', ('home', 'Projects'), ('tabs', 'Projects'), links={'Tasks': 'a', 'Projects': 'b', '+': 'a'})\n")
+assert ('D01', 'Projects', 'D02') in rep['links'] and ('D02', 'Tasks', 'D01') in rep['links'], rep['links']
+tab = {(e['text'], e['strokeColor']) for e in demo.SCREENS[0]['els'] if e['type'] == 'text' and e['text'] in ('Projects', 'Tasks')}
+assert {('Tasks', demo.BLACK), ('Projects', demo.GRAY)} <= tab, tab
+assert {'lucide-folder', 'lucide-list-checks'} <= {e.get('fileId') for e in demo.SCREENS[0]['els']}
+found = demo.CATALOG.clickables(demo.SCREENS[0]['els'])
+assert {'Projects', 'Tasks'} <= set(found) and all(len(found[k]) == 2 for k in ('Projects', 'Tasks')), sorted(found)
+
 # _typed: a typed page with a state drawer is typed; a copy is not; a typed menu on a copy is typed
 assert demo._typed(dict(copy=None, header=('home', 'x'), footer=None, blocks=[], drawer=('state', 'W13.1'), menu=None))
 assert not demo._typed(dict(copy='S22', header=None, footer=None, blocks=[], drawer=('state', 'W13.1'), menu=None))

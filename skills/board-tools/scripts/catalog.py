@@ -19,14 +19,14 @@ BLACK = '#1e1e1e'
 
 ICONS = {'lucide-arrow-left': 'back', 'lucide-ellipsis-vertical': '⋮', 'lucide-search': 'search', 'lucide-bell': 'bell',
          'lucide-contact-round': 'contact', 'lucide-plus-white': '+', 'lucide-arrow-up-white': 'send', 'lucide-x': 'close',
-         'lucide-chevron-down': 'fold', 'lucide-building-2': 'Spaces', 'lucide-target': 'Goals'}
+         'lucide-chevron-down': 'fold'}
 GRAYS = {'#868e96', '#adb5bd', '#ced4da'}
 
 
 def clickables(els):
     """What a person can tap in a drawing: {label: [elements]}. Buttons (a box of 48 px or less holding one
     text: filled black, outlined black, or an option with no field label above it), underlined links, the
-    plain secondary button left of a black one, list rows (a wide box with an avatar), and icons."""
+    plain secondary button left of a black one, list rows (a wide box with an avatar), tabs (by their label), and icons."""
     texts = [e for e in els if e['type'] == 'text']
     rects = [e for e in els if e['type'] == 'rectangle']
     out, taken = {}, set()
@@ -66,6 +66,16 @@ def clickables(els):
             inn = sorted((t for t in texts if inside(box(t), box(r))), key=lambda t: (t['y'], t['x']))
             if av and inn:
                 put('row:' + inn[0]['text'], [r])
+    tabs = []  # tabs: two or more icons on one line, each with a short label right beside it; named by the label
+    for i in (e for e in els if e['type'] == 'image' and e.get('fileId') not in ICONS):
+        cy = i['y'] + i['height'] / 2
+        lab = [t for t in texts if 0 <= t['x'] - (i['x'] + i['width']) <= 16 and abs(t['y'] + t['height'] / 2 - cy) < 6
+               and '\n' not in t['text'] and len(t['text'].split()) <= 2]
+        if lab:
+            tabs.append((i, lab[0]))
+    for i, t in tabs:
+        if sum(abs(o['y'] - i['y']) < 3 for o, _ in tabs) >= 2:
+            put(t['text'], [i, t])
     for e in els:
         if e['type'] == 'image' and e.get('fileId') in ICONS and e['id'] not in taken:
             put(ICONS[e['fileId']], [e])

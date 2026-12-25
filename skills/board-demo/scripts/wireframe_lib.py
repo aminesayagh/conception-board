@@ -1,4 +1,4 @@
-import json, os, sys, random, string, time, textwrap, base64
+import json, os, sys, random, string, time, textwrap
 
 NOW = int(time.time() * 1000)
 ELS = []
@@ -219,14 +219,3 @@ def wbox(x, y, w, h, title):
     r = rect(x, y, w, h, BLUE, dashed=True)
     text(x + 16, y + 12, title, 18, 5, BLUE)
     return r
-
-
-def _unused_ensure_icon_files(files):
-    import os
-    d = os.path.dirname(os.path.abspath(__file__))
-    for n, white in (('arrow-up', True), ('map-pin', False), ('building-2', False), ('target', False)):
-        s = open(os.path.join(d, n + '.svg')).read()
-        s = s.replace('currentColor', '#ffffff' if white else '#1e1e1e')
-        fid = 'lucide-' + n + ('-white' if white else '')
-        files[fid] = {'id': fid, 'mimeType': 'image/svg+xml', 'created': NOW,
-                      'dataURL': 'data:image/svg+xml;base64,' + base64.b64encode(s.encode()).decode()}
