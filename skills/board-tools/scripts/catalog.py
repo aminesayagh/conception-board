@@ -58,7 +58,7 @@ def clickables(els):
                 put(t['text'], [t])
     for ln in (e for e in els if e['type'] == 'line'):
         for t in texts:
-            if abs(ln['y'] - (t['y'] + t['height'] + 1.5)) < 5 and abs(ln['x'] - t['x']) < 3 and ln['width'] < t['width'] + 10:
+            if abs(ln['y'] - (t['y'] + t['height'] + 1.5)) < 5 and abs(ln['x'] - t['x']) < 3 and ln['width'] < t['width'] * 1.2 + 10:  # a saved text can be ~10 % narrower than its underline (#45)
                 put(t['text'], [t, ln])
     for r in rects:
         if 300 <= r['width'] < 380 and 48 < r['height'] <= 100:  # full-width bars are headers and footers
@@ -164,6 +164,7 @@ def clone(entry, by_id, x, y, repl=None, measure=None, fit_w=None):
     if fit_w and cw > fit_w:  # narrow the card: what sits on the right moves left, texts rewrap
         d = cw - fit_w
         right = x + cw
+        was = [dict(o) for o in out[1:]]  # rows are judged as drawn, not after earlier elements moved (#45)
         for e in out:
             if e['id'] == ids[src['id']]:
                 e['width'] = fit_w
@@ -171,7 +172,7 @@ def clone(entry, by_id, x, y, repl=None, measure=None, fit_w=None):
                 e['width'] -= d  # a wide box or field starting on the left: narrower
             elif e['x'] > x + cw / 4 and any(
                     o['x'] > x + cw / 4 and o['x'] + o['width'] > x + fit_w - 8
-                    and o['y'] - 6 < e['y'] + e['height'] and e['y'] < o['y'] + o['height'] + 6 for o in out[1:]):
+                    and o['y'] - 6 < e['y'] + e['height'] and e['y'] < o['y'] + o['height'] + 6 for o in was):
                 e['x'] -= d  # a row running past the new edge moves as one; rows that fit stay
             elif e['type'] == 'text' and e['x'] + e['width'] > right - d - 16 and measure:
                 from measure import wrap
