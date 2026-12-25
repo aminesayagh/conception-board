@@ -31,7 +31,7 @@ Wait for the user's choices.
 1. Write the story file in the project (format: [references/story-format.md](references/story-format.md)).
    **The demo stays in sync with the drawing** (the user's rule, 2026-12-19). Every screen is copied from the wireframe: `copy='S21'` for a page, `('state', 'W58.1')` for a drawer or a card. Never type a screen by hand. Only the story's data changes (`repl`). A screen or element missing from the drawing is never drawn here: it's a question for `feature-wireframe`, drawn there first, then copied. The build prints `NOT IN SYNC` with the D numbers of any typed screen; the demo isn't done until that list is empty.
    **When a drawing changes, rebuild the demo** in the same task, so the two never differ.
-2. Link every clickable: buttons, rows, back, ⋮, tabs, +, menu items, text links, the dim behind a drawer (closes it). Rows of the same kind (other Spaces, other goals) open the one drawn example. A control that leaves the app (print, photos, copy) goes in `system`, with what the phone does.
+2. Link every clickable: buttons, rows, back, ⋮, tabs, +, menu items, text links, the dim behind a drawer (closes it). Rows of the same kind (the other rows of a list) open the one drawn example. A control that leaves the app (print, photos, copy) goes in `system`, with what the phone does.
 3. Run:
    ```
    python3 ${CLAUDE_SKILL_DIR}/../board-demo/scripts/demo.py BOARD STORY OUT

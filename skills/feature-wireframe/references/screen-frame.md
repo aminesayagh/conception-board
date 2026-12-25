@@ -13,7 +13,7 @@ The conception board standard (`${CLAUDE_SKILL_DIR}/../board-tools/STANDARD.md`)
 
 | Name | When | Left | Centre | Right |
 | -- | -- | -- | -- | -- |
-| `header.list` | every list page, the home pages (Spaces, Goals) included | the bell (notifications) | the page title | the contacts icon (opens Contacts), then ⋮ |
+| `header.list` | every list page, the home pages included | the bell (notifications) | the page title | an optional shortcut icon (such as contacts), then ⋮ |
 | `header.single` | a record page | back arrow, then the **record's name** ("Blue Heron", not "Contact") | — | ⋮ |
 | `header.logo` | the screens before signing in | logo | — | — |
 
@@ -34,14 +34,14 @@ The same holds everywhere, not only in the footer: **the next action is always t
 
 | Name | When | Content |
 | -- | -- | -- |
-| `footer.list` | a list page, no action | the search line ("Describe your goal"), full width |
+| `footer.list` | a list page, no action | the search line, full width |
 | `footer.list.action` | a list page with an action | the search line, then the action (a black + button) |
 | `footer.single` | a record page, no action | only the search icon, on the left, so nobody thinks it searches the record |
 | `footer.single.action` | a record page with an action | the search icon on the left, the action on the right |
-| `footer.chat` | a chat (a Space or a goal) | the message line on the left, send on the right |
-| `footer.tabs` | the two home pages (Spaces, Goals) | Spaces and Goals on the left (the current one in black), + on the right to start a new goal |
+| `footer.chat` | a chat | the message line on the left, send on the right |
+| `footer.tabs` | the home pages, one per tab | the tabs on the left, each an icon with its label (the current one in black), + on the right for the main create action |
 
-- **In this app, the search is the chat** (set by the user on 2026-12-18). "Describe your goal" opens the goal drawer, then a goal's chat. In a chat, the message line takes the place of the search, so `footer.chat` keeps "search on the left, action on the right".
+- **The search can be a chat** (set by the user on 2026-12-18): the search line opens a drawer, then a chat. In a chat, the message line takes the place of the search, so `footer.chat` keeps "search on the left, action on the right".
 
 - **A footer with only one action shows its label next to the icon** ("+ Create Space", "+ Add event"), never the icon alone. With a search beside it, the action stays an icon. Set by the user on 2026-12-19.
 - The footer's button is the **next step of the workflow** (Continue, Yes, +). Nothing that leaves the workflow goes there.
@@ -53,24 +53,24 @@ The same holds everywhere, not only in the footer: **the next action is always t
 ## Menu (⋮ in the header)
 
 - **Exits go in the menu**, never in the footer: remove, delete, leave.
-- Also in the menu: actions on the page that aren't the next step (Add a circle, Manage circles). **Never a filter.**
+- Also in the menu: actions on the page that aren't the next step (Add a group, Manage groups). **Never a filter.**
 - Draw the menu open as a compact overlay under ⋮, 180 wide, items 48 high, one arrow from each item that leads somewhere.
 
 ## Filter
 
 - **A filter is never in the menu.** A list that can be filtered shows a small **Filter** button just before its first group (before "Today"), with the active filters listed on its right as chips.
 - The button opens the filter options in a drawer ("Filter contacts"). With no active filter, the button stands alone.
-- Set by the user on 2026-12-16, on S08 Contacts. The Map uses the same pattern (W34): its drawer lists the circles; tap one to filter the map, or Edit it.
+- Set by the user on 2026-12-16.
 
 ## Drawer
 
 - An action that needs no page of its own opens in a **drawer** from the bottom. The current page stays visible above it, so the person never leaves the record they are on.
 - A drawer is only as tall as its content: grab handle, title, the fields, one button.
-- **Its title is a verb and an object:** "Invite someone", "Add someone to Example group", "Create a circle", "Accept Ana's invitation". Set by the user on 2026-12-16.
+- **Its title is a verb and an object:** "Invite someone", "Add someone to Example group", "Create a group", "Accept Ana's invitation". Set by the user on 2026-12-16.
 - **Editing opens a drawer** (contact details, recommendation, profile): the person stays on the record.
 - **A confirmation before an exit is a drawer** (remove, delete, leave, decline). Its final button is black, the same for every exit, with "Keep it" as the text button on its left. Set by the user on 2026-12-16.
 - A flow of several steps stays in the same drawer, with "Step 1 of 3" under the title.
-- **Create and edit share one form:** empty to create, filled to edit ("Create a circle" / "Edit Example group", "Save changes"). Set by the user on 2026-12-16.
+- **Create and edit share one form:** empty to create, filled to edit ("Create a group" / "Edit Example group", "Save changes"). Set by the user on 2026-12-16.
 - **A drawer can be information only** (the invitation ring: who was invited, time left), with no button: the grab handle closes it. Set by the user on 2026-12-16.
 - Only a real new object with many fields (Add a contact) gets its own page. A drawer that needs one sends the person there.
 

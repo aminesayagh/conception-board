@@ -22,6 +22,7 @@ SCR_W, SCR_H, PITCH = 390, 844, 470
 LOCAL = 'http://localhost:3000/'  # the local canvas
 CAT, SCR, BY_ID, USED = {}, {}, {}, set()
 CLICKS = []  # (screen, clickable, centre, url): every click is simulated after the build
+TABS = []  # the story's TABS: [(label, lucide icon)], drawn by a ('tabs', label) footer
 
 
 def row(title):
@@ -31,7 +32,7 @@ def row(title):
 def screen(key, who, header=None, footer=None, blocks=(), drawer=None, menu=None, links=None, system=None, copy=None, repl=None, swap=(), hide=(),
            later=None, cond=None, scroll=0):
     """header: ('home', title) | ('back', title[, menu]) | ('icons', title)
-    footer: 'tabs.spaces' | 'tabs.goals' | 'chat' | 'single' | 'single.action' | ('bar', rows) | None
+    footer: ('tabs', label) | 'chat' | 'single' | 'single.action' | ('bar', rows) | None
     blocks: ('text', s[, size, color]) ('label', s) ('fold', s) ('chat', rows) ('card', rows) ('white', rows[, name])
             ('row', name, sub) ('status', s) ('gap', n)
     copy: 'S04' copies that wireframe screen (no labels, no notes) instead of header, blocks and footer;
@@ -206,12 +207,15 @@ def _page(s, reg, x, y):
                     _reg(reg, 'card:' + b[2], c.r)
             cy = c.bottom + 12
     f, fy = s['footer'], y + SCR_H - 72
-    if f and f != 'bar' and not isinstance(f, tuple):
+    tabs = isinstance(f, tuple) and f[0] == 'tabs'
+    if f and f != 'bar' and (tabs or not isinstance(f, tuple)):
         rect(x, fy, SCR_W, 72, BORDER, '#ffffff')
-    if f in ('tabs.spaces', 'tabs.goals'):
-        for i, (n, ic) in enumerate((('Spaces', 'building-2'), ('Goals', 'target'))):
+    if tabs:
+        if f[1] not in [n for n, _ in TABS]:
+            sys.exit("screen %s: footer ('tabs', %r) needs that tab in the story's TABS = [(label, icon), ...]" % (s['key'], f[1]))
+        for i, (n, ic) in enumerate(TABS):
             tx = x + 16 + i * 120
-            _reg(reg, n, [icon(tx, fy + 24, ic), text(tx + 32, fy + 26, n, 16, 8, BLACK if f.endswith(n.lower()) else GRAY)])
+            _reg(reg, n, [icon(tx, fy + 24, ic), text(tx + 32, fy + 26, n, 16, 8, BLACK if n == f[1] else GRAY)])
         _reg(reg, '+', [rect(x + 334, fy + 16, 40, 40, BLACK, BLACK), icon(x + 342, fy + 24, 'plus-white')])
     elif f == 'chat':
         rect(x + 16, fy + 16, 302, 40, BORDER, '#ffffff'); text(x + 28, fy + 26, 'Write a message', 16, 8, GRAY)
@@ -292,6 +296,7 @@ def build(scene, story_path):
     SCR.update(CATALOG.screens(scene['elements']))
     BY_ID.update({e['id']: e for e in scene['elements']})
     g = runpy.run_path(story_path, init_globals={'row': row, 'screen': screen, 'GRAY': GRAY})
+    TABS[:] = g.get('TABS', [])
     scene_url = g.get('LOCAL_URL', LOCAL)  # links point at the local canvas; publish.py rewrites them
     keys = [s['key'] for s in SCREENS]
     assert len(set(keys)) == len(keys), 'a screen key is used twice'

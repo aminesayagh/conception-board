@@ -28,7 +28,7 @@ Go screen by screen, then flow by flow. Don't sample.
 **Consistency**
 
 - The same pattern in two shapes: two list pages with different headers, two menus with different item sizes, a sheet and a drawer for the same idea.
-- The same action with different labels ("Send invitation" / "Send an invitation"), or titles in different forms ("Invite someone", "Add to…", "New circle").
+- The same action with different labels ("Send invitation" / "Send an invitation"), or titles in different forms ("Invite someone", "Add to…", "New group").
 - Anything the script reports.
 
 ## 3. Report
