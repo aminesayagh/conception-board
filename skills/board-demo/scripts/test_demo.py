@@ -71,6 +71,20 @@ try:
 except SystemExit as e:
     assert 'screen a' in str(e) and 'W50.4' in str(e), e
 
+# A board rebuilds from its own saved state (#45). A saved board can hold each text at its real font width,
+# narrower than the drawn estimate ("Send a reminder": 126.4 -> 115.5 px): the narrowed state keeps its buttons.
+STORY = "screen('a', 'User', copy='S22', swap=[('W14.2', 594)])\n"
+build(STORY)
+first = sorted(demo.SCREENS[0]['reg'])
+saved = json.load(open(BOARD))
+for e in saved['elements']:
+    if e['type'] == 'text':
+        e['width'] = round(demo.tw(e['text'], e['fontSize'], e['fontFamily']), 1)
+out, _ = build(STORY, saved)
+build(STORY, out)
+again = sorted(demo.SCREENS[0]['reg'])
+assert 'Send a reminder' in first and again == first, 'clickables %r, after a re-measured save %r' % (first, again)
+
 # _typed: a typed page with a state drawer is typed; a copy is not; a typed menu on a copy is typed
 assert demo._typed(dict(copy=None, header=('home', 'x'), footer=None, blocks=[], drawer=('state', 'W13.1'), menu=None))
 assert not demo._typed(dict(copy='S22', header=None, footer=None, blocks=[], drawer=('state', 'W13.1'), menu=None))
