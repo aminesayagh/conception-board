@@ -1,6 +1,6 @@
 ---
 name: feature-data
-description: Prepare, in the chat, a proposal of the data of one feature — concept map, tables, status blocks, state machines — from the objects of its grammar and the attributes of its use cases, following the data rules of the Conception board standard, for the user to write themselves; and review what the user wrote. Never writes or draws the data structure. Use when the user asks for the data, data structure, tables, schema or data conception of a feature. One feature (sprint) at a time. Not for SQL or migrations.
+description: Prepare, in the chat, a proposal of the data of one feature — concept map, tables, status blocks, state machines — from the objects of its grammar and the attributes of its use cases, following the data rules of the Conception board standard, for the user to write themselves; and review what the user wrote. Never writes or draws the data structure. Use when the user asks for the data, data structure, tables, schema or data conception of a feature. One feature (sprint) at a time. Not for SQL or migrations, or for checking a written schema against the use cases (db-review).
 ---
 
 # Feature data
@@ -42,3 +42,5 @@ Check each table against the data rules, and name the rule when a choice isn't o
 ## 4. After
 
 Open questions are margin comments on the words they concern in `Grammar.md` (standard section 9), added with `board-tools` `doc_comment.py`. Don't write SQL, and don't change the wireframe: a mismatch is reported.
+
+Once the user has turned the data into a schema (SQL, migrations or ORM models), the next step is `db-review`: it checks, read-only, whether that schema can serve the feature's use cases at the expected load.
