@@ -1,6 +1,6 @@
 ---
 name: feature-wireframe
-description: Wireframe one feature on a conception board in Excalidraw+ — screens as boxes, archetypes, widgets and their states, reference labels and real interface text — from its validated use cases and grammar. Use when the user asks to wireframe or draw the screens of a feature. One feature (sprint) at a time. Not for the data (feature-data), the demo (feature-demo), layout or components.
+description: Wireframe one feature on a conception board in Excalidraw+ — screens as boxes, archetypes, widgets and their states, reference labels and real interface text — from its validated use cases and grammar. Use when the user asks to wireframe or draw the screens of a feature. One feature (sprint) at a time. Not for the data (feature-data), the demo (board-demo), layout or components.
 ---
 
 # Feature wireframe
