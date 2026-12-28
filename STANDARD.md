@@ -10,7 +10,8 @@ A board describes the experience the use cases ask for, and serves it to develop
 | -- | -- |
 | **Components** | Every component used in the wireframes, with its variations, and the text sizes |
 | **Layout** | The grids, the padding, the distribution of content, and the navigation across business objects |
-| **Use cases** | The business workflows, step by step, as wireframes. Contains the widgets, the archetypes, and the demo |
+| **Use cases** | The business workflows, step by step, as wireframes. Contains the widgets and the archetypes |
+| **Demo** | Under the board: the clickable demo of the whole delivery, made from the wireframes (section 3) |
 | **Data structure** | The data that serves all the screens |
 
 Components come first, then layout, then use cases. The data structure is developed in parallel with the use cases, one feature at a time.
@@ -41,7 +42,7 @@ This part explains a business workflow as a series of experiences, with the app 
 | -- | -- |
 | **Widgets** | Complex components that have several variations, depending on the state |
 | **Archetypes** | Compositions of widgets and components that make up a common screen, such as a header or a sidebar. Their behavior changes with the state |
-| **Demo** | An area for explaining, with full screens. There is one demo per feature, with multiple screens. It shows how the screen's distribution serves all the use cases, references elements by their label, and validates the user story |
+| **Demo** | One section under the board, for the whole delivery. Full screens only, exactly what the person sees: no labels, no widget boxes, no notes. One row per feature, in the order a person meets them. A small gray number above each screen (D01…) to talk about it. Every clickable element leads to the screen it opens, so a business owner clicks through the whole navigation in view mode. Every screen is copied from the wireframe, never drawn by hand |
 
 The demo is the exception to the no-repeat rule. The layout is repeated as needed: 20 screens can each have their own sidebar. It gives the reader space to visualize the experience, without confusing it with the source of truth, which is the widgets and archetypes designed before it.
 

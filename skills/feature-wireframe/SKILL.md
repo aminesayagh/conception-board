@@ -61,7 +61,7 @@ In this order, each batch checked on the render:
 - Interface text is copywriting, not the spec: never restate the product rules discussed in the chat (slots, who can invite, what happens to someone else, why a code changed). Give only what the person needs to act on this screen; a heading can stand alone. The user set this on 2026-12-11, after "Omar can invite someone else" on a decline confirmation.
 - Write each screen for what the user knows at that step. Never explain what comes later (comments, sending, naming) before they have met it: give the choice, not its consequences. The user corrected the New session screen on 2026-12-06.
 - Real text only, never lorem ipsum. On a shared screen, write for the role that knows least.
-- No grid on the screens, no repeated sidebar, no full-screen story: that is `feature-demo`.
+- No grid on the screens, no repeated sidebar, no full-screen story: that is `board-demo`.
 
 ## 4. After
 

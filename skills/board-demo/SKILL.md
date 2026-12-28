@@ -1,6 +1,6 @@
 ---
 name: board-demo
-description: Build the clickable demo of a conception board on Excalidraw+ — a "Demo" section under the board with only full screens, exactly what the person sees (no labels, no widget boxes, no notes, no use cases), one row per feature, a small gray number above each screen (D01…) to talk about it, and every clickable element (buttons, rows, back arrow, tabs, menu items, links) linked to the screen it leads to, so a business owner clicks through the whole navigation in view mode. Also reports the navigation gaps (a clickable that leads nowhere drawn, a screen nothing leads to). Use whenever the user asks for a demo, a prototype, a click-through, a clickable or navigable version of the wireframes, to show the experience to a business owner or client, or to check the navigation end to end. Not for designing screens or widgets (feature-wireframe), the one-feature story with labels (feature-demo), or arranging the board (board-organize).
+description: Build the clickable demo of a conception board on Excalidraw+ — a "Demo" section under the board with only full screens, exactly what the person sees (no labels, no widget boxes, no notes, no use cases), one row per feature, a small gray number above each screen (D01…) to talk about it, and every clickable element (buttons, rows, back arrow, tabs, menu items, links) linked to the screen it leads to, so a business owner clicks through the whole navigation in view mode. Also reports the navigation gaps (a clickable that leads nowhere drawn, a screen nothing leads to). Use whenever the user asks for a demo, a prototype, a click-through, a clickable or navigable version of the wireframes, to show the experience to a business owner or client, or to check the navigation end to end. Not for designing screens or widgets (feature-wireframe), or arranging the board (board-organize).
 ---
 
 # Board demo
@@ -22,7 +22,6 @@ Before rebuilding, export the local canvas and keep the user's hand edits (see `
 - **The story:** one coherent case from start to end, with the same names, times and places on every screen. Say whose phone each screen is (the role: Owner, User, the invited person), because the perspective changes.
 - **The screens per feature**, with their count, and the batches: the features redesigned recently first, older ones after (they will show mismatches the user should see first).
 - **The rules:** screens only, no labels; one small gray number above each screen (`D07 · Owner · first sign-in`) so people can talk about it, set by the user; links on everything clickable; time-based steps get a gray "later →" link in the number line, since no click leads there.
-- Flag a conflict with the conception board standard (its Demo section asks for one demo per feature with labels): the user's request wins; ask before changing the standard.
 
 Wait for the user's choices.
 
