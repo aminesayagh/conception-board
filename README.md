@@ -22,7 +22,7 @@ Run them roughly in this order: the layout and components once, then one feature
 | `board-components` | Every component with its variations and the text sizes, kept in sync with the wireframes |
 | `feature-wireframe` | The screens of one feature: boxes, archetypes, widgets and their states |
 | `feature-data` | Proposes the data of one feature in the chat, for you to draw yourself |
-| `feature-demo` / `board-demo` | The clickable demo of one feature, or of the whole board |
+| `board-demo` | The clickable demo of the whole board |
 | `feature-check` | Compares a feature's use cases, grammar, wireframes and data |
 | `wireframe-review` | Reviews the wireframes for simplicity and consistency |
 | `avatar-walkthrough` | Tells the experience of a wireframe through the eyes of one user role |

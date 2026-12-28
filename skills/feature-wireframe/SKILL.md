@@ -1,6 +1,6 @@
 ---
 name: feature-wireframe
-description: Wireframe one feature on a conception board in Excalidraw+ — screens as boxes, archetypes, widgets and their states, reference labels and real interface text — from its validated use cases and grammar. Use when the user asks to wireframe or draw the screens of a feature. One feature (sprint) at a time. Not for the data (feature-data), the demo (feature-demo), layout or components.
+description: Wireframe one feature on a conception board in Excalidraw+ — screens as boxes, archetypes, widgets and their states, reference labels and real interface text — from its validated use cases and grammar. Use when the user asks to wireframe or draw the screens of a feature. One feature (sprint) at a time. Not for the data (feature-data), the demo (board-demo), layout or components.
 ---
 
 # Feature wireframe
@@ -61,7 +61,7 @@ In this order, each batch checked on the render:
 - Interface text is copywriting, not the spec: never restate the product rules discussed in the chat (slots, who can invite, what happens to someone else, why a code changed). Give only what the person needs to act on this screen; a heading can stand alone. The user set this on 2026-12-11, after "Omar can invite someone else" on a decline confirmation.
 - Write each screen for what the user knows at that step. Never explain what comes later (comments, sending, naming) before they have met it: give the choice, not its consequences. The user corrected the New session screen on 2026-12-06.
 - Real text only, never lorem ipsum. On a shared screen, write for the role that knows least.
-- No grid on the screens, no repeated sidebar, no full-screen story: that is `feature-demo`.
+- No grid on the screens, no repeated sidebar, no full-screen story: that is `board-demo`.
 
 ## 4. After
 
